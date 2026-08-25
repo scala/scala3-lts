@@ -10,6 +10,7 @@ on:
   pull_request:
     branches:
       - main
+      - 'lts-**'
 
 # This workflow compiles a subset of the Scala 3 projects with
 # scoverage enabled to test robustness of scoverage.
@@ -17,7 +18,8 @@ on:
 # Triggers:
 # - Nightly at 3 AM
 # - Push to tags
-# - PRs to main with [test_coverage] marker in the body
+# - PRs to main and lts-* branches run the coverage test suite; [test_coverage] also compiles subprojects
+#   ([skip ci] in the PR body skips the coverage test suite)
 # - Manual workflow dispatch
 #
 # Project scoverage compilation status:
@@ -232,7 +234,7 @@ jobs:
 
   # Coverage test suite
   scala3-bootstrapped-compilation-coverage:
-    if: github.event_name != 'pull_request' || contains(github.event.pull_request.body, '[test_coverage]')
+    if: github.event_name != 'pull_request' || !contains(github.event.pull_request.body, '[skip ci]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -245,4 +247,3 @@ jobs:
       - uses: sbt/setup-sbt@20cf087132cf939c160f0e53f87ba33634003e3e # v1.5.16
       - name: Run coverage compilation tests
         run: ./project/scripts/sbt 'scala3-bootstrapped/testCompilation --enable-coverage-phase'
-
