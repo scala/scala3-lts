@@ -10,7 +10,7 @@ import dotc.core.Decorators.*
 import dotc.core.Flags.*
 import dotc.core.NameKinds.SimpleNameKind
 import dotc.core.Names.*
-import dotc.core.NameKinds.ReplAssignName
+import dotc.core.NameKinds.{ReplAssignName, TempResultName}
 import dotc.core.Phases.{Phase, checkCapturesPhase}
 import dotc.core.Contexts.atPhase
 import dotc.config.Feature
@@ -103,15 +103,25 @@ class ReplCompiler extends Compiler:
     else
       typeCheck(expr).map { (_, tpdTree) =>
         given Context = state.context
-        tpdTree.rhs match {
-          case Block(xs, _) => xs.last.tpe.widen.show
-          case _ =>
-            """Couldn't compute the type of your expression, so sorry :(
-              |
-              |Please report this to my masters at github.com/lampepfl/dotty
-            """.stripMargin
-        }
+        lastUserTree(tpdTree).fold(
+          """Couldn't compute the type of your expression, so sorry :(
+            |
+            |Please report this to my masters at github.com/lampepfl/dotty
+          """.stripMargin
+        )(_.tpe.widen.show)
       }
+
+  /** The last user tree in `expr`, unwrapping the `TempResultName` val added by `typeCheck` (#16494).
+   *
+   *  @param valdef the typed `expr` value from `typeCheck`
+   *  @return the trailing expression or definition, if any
+   */
+  private def lastUserTree(valdef: tpd.ValDef)(using Context): Option[tpd.Tree] = valdef.rhs match
+    case block: tpd.Block =>
+      block.stats.lastOption.map:
+        case result: tpd.ValDef if result.name.is(TempResultName) => result.rhs
+        case stat => stat
+    case _ => None
 
   /** Compute the type of `expr` using the full compilation pipeline,
    *  until the capture checking phases. This ensures that the
@@ -180,9 +190,8 @@ class ReplCompiler extends Compiler:
       Iterator(sym) ++ sym.allOverriddenSymbols
     }
 
-    typeCheck(expr).map { (_, tpdTree) => tpdTree match
-      case ValDef(_, _, Block(stats, _)) if stats.nonEmpty =>
-        val stat = stats.last.asInstanceOf[tpd.Tree]
+    typeCheck(expr).map { (_, tpdTree) => lastUserTree(tpdTree) match
+      case Some(stat) =>
         if (stat.tpe.isError) stat.tpe.show
         else {
           val symbols = extractSymbols(stat)
@@ -195,7 +204,7 @@ class ReplCompiler extends Compiler:
           else s"// No doc for `$expr`"
         }
 
-      case _ =>
+      case None =>
         """Couldn't display the documentation for your expression, so sorry :(
           |
           |Please report this to my masters at github.com/lampepfl/dotty
@@ -216,7 +225,13 @@ class ReplCompiler extends Compiler:
       def wrap(trees: List[untpd.Tree]): untpd.PackageDef = {
         import untpd.*
 
-        val valdef = ValDef("expr".toTermName, TypeTree(), Block(trees, syntheticUnitLiteral).withSpan(Span(0, expr.length)))
+        val stats = trees.map: tree =>
+          if tree.isTerm then
+            ValDef(TempResultName.fresh(), TypeTree(), tree)
+              .withMods(Modifiers(Synthetic)) // hidden from "did you mean" suggestions
+              .withSpan(tree.span)
+          else tree
+        val valdef = ValDef("expr".toTermName, TypeTree(), Block(stats, syntheticUnitLiteral).withSpan(Span(0, expr.length)))
         val tmpl = Template(emptyConstructor, Nil, Nil, EmptyValDef, List(valdef))
         val wrapper = TypeDef("$wrapper".toTypeName, tmpl)
           .withMods(Modifiers(Final))
