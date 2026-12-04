@@ -1023,9 +1023,9 @@ object RefChecks {
     then
       val cls = sym.owner.asClass
       for bc <- cls.baseClasses.tail do
-        val other = sym.matchingDecl(bc, cls.thisType)
+        val other = sym.matchingDeclAlternatives(bc, cls.thisType)
         if other.exists then
-          report.error(em"private $sym cannot override ${other.showLocated}", sym.srcPos)
+          report.error(em"private $sym cannot override ${other.alternatives.head.symbol.showLocated}", sym.srcPos)
   end checkNoPrivateOverrides
 
   def checkVolatile(sym: Symbol)(using Context): Unit =
