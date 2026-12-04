@@ -19,7 +19,7 @@ import scala.annotation.switch
 import scala.tools.asm.tree.analysis.*
 import scala.tools.asm.tree.*
 import scala.tools.asm.{Opcodes, Type}
-import dotty.tools.backend.jvm.BCodeUtils.FrameExtensions
+import dotty.tools.backend.jvm.BCodeUtils.{setValue, stackTop}
 
 /**
  * See the package object `analysis` for details on the ASM analysis framework.
