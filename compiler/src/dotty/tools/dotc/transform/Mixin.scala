@@ -302,7 +302,10 @@ class Mixin extends MiniPhase with SymTransformer { thisPhase =>
             cls.thisType.memberInfo(getter)
           }
           mixinGenericInfos(forwarder) = erased
-          transformFollowing(DefDef(forwarder, rhs))
+          // A trait argument such as a closure may define symbols owned by the
+          // primary constructor, where it was typed. It is now the forwarder's body.
+          transformFollowing(DefDef(forwarder, rhs.changeOwnerAfter(cls.primaryConstructor, forwarder, thisPhase)))
+          
         }
         else if wasOneOf(getter, ParamAccessor) then
           // mixin parameter field is defined by an override; evaluate the argument and throw it away
