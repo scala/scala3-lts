@@ -113,6 +113,6 @@ class MixinOps(cls: ClassSymbol, thisPhase: DenotTransformer)(using Context) {
   private def competingMethodsIterator(meth: Symbol): Iterator[Symbol] =
     cls.baseClasses.iterator
       .filter(_ ne meth.owner)
-      .map(base => meth.overriddenSymbol(base, cls))
-      .filter(_.exists)
+      .flatMap(base => meth.matchingDeclAlternatives(base, cls.thisType).alternatives)
+      .map(_.symbol)
 }
