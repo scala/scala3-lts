@@ -23,6 +23,8 @@ import scala.language.`2.13`
  *  which provides useful non-primitive operations.
  */
 final abstract class Int private extends AnyVal {
+  this: Int =>
+
   def toByte: Byte
   def toShort: Short
   def toChar: Char

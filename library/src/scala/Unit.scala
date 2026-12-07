@@ -21,10 +21,11 @@ import scala.annotation.unused
  *  runtime system. A method with return type `Unit` is analogous to a Java
  *  method which is declared `void`.
  */
-final abstract class Unit private extends AnyVal {
+final abstract class Unit private extends AnyVal:
+  this: Unit =>
   // Provide a more specific return type for Scaladoc
   override def getClass(): Class[Unit] = ???
-}
+end Unit
 
 @scala.annotation.compileTimeOnly("`Unit` companion object is not allowed in source; instead, use `()` for the unit value")
 object Unit extends AnyValCompanion {
