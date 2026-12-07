@@ -245,7 +245,7 @@ private[repl] class Rendering(parentClassLoader: Option[ClassLoader] = None):
         myClassLoaderRoot,
         ctx.settings.javaOutputVersion.value,
         parent,
-        AbstractFileClassLoader.InterruptInstrumentation.fromString(ctx.settings.XreplInterruptInstrumentation.value)
+        AbstractFileClassLoader.InterruptInstrumentation.fromString(ReplSettings.XreplInterruptInstrumentation.value)
       )
       myClassLoader
     }
@@ -266,7 +266,7 @@ private[repl] class Rendering(parentClassLoader: Option[ClassLoader] = None):
     val res = pprintRender(
       value,
       width = ctx.settings.pageWidth.value,
-      height = ctx.settings.XreplPrintHeight.value,
+      height = ReplSettings.XreplPrintHeight.value,
       initialOffset = prefixLength
     )
     if (ctx.settings.color.value == "never") fansi.Str(res).plainText else res
