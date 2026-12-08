@@ -1954,7 +1954,9 @@ object Build {
         val pluginText =
           s"""updateOptions in Global ~= (_.withLatestSnapshots(false))
              |addSbtPlugin("ch.epfl.lamp" % "sbt-community-build" % "$sbtCommunityBuildVersion")
-             |addSbtPlugin("org.scala-js" % "sbt-scalajs" % "$scalaJSVersion")""".stripMargin
+             |addSbtPlugin("org.scala-js" % "sbt-scalajs" % "$scalaJSVersion")
+             |// Since sbt 1.12, only `doc / compilers` has scaladoc on its classpath; sbt-unidoc < 0.6.1 uses `Compile / compilers`
+             |addSbtPlugin("com.github.sbt" % "sbt-unidoc" % "0.6.1")""".stripMargin
         IO.write(baseDirectory.value / "sbt-injected-plugins", pluginText)
         IO.write(baseDirectory.value / "scala3-bootstrapped.version", dottyVersion)
         IO.delete(baseDirectory.value / "dotty-community-build-deps")  // delete any stale deps file
