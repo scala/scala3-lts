@@ -37,4 +37,4 @@ trait SignatureRenderer:
       renderLink(name, dri, attrs:_*)
     case Type(name, None) => span(Attr("t") := "t")(name)
     case Keyword(name) => span(Attr("t") := "k")(name)
-    case Plain(name) => raw(name)
+    case Plain(name) => raw(name.escapeText)
