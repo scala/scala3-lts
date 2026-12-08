@@ -81,7 +81,7 @@ object SafeHtml:
 
   private def isSafeValue(key: String, value: String): Boolean = key match
     case "href" | "src" => isSafeUrl(value)
-    case "style" => value.split(';').forall(d => d.isBlank || isSafeDeclaration(d))
+    case "style" => value.split(';').forall(d => d.trim.isEmpty || isSafeDeclaration(d))
     case _ => true
 
   private def isSafeDeclaration(declaration: String): Boolean = declaration match

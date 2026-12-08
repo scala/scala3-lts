@@ -91,7 +91,7 @@ StructuralTypes.scala
 covtest
 Record
 Class
-covtest.Record
+covtest.StructuralTypes.Record
 selectDynamic
 109
 126
