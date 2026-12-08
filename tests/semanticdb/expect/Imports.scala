@@ -30,7 +30,7 @@ import scala.concurrent.ExecutionContext
 
 object Instances {
   given intOrd: Ordering[Int] = ???
-  given listOrd: [T: Ordering] => Ordering[List[T]] = ???
+  given listOrd[T: Ordering]: Ordering[List[T]] = ???
   given ec: ExecutionContext = ???
 }
 

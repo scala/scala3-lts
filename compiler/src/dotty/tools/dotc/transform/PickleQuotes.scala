@@ -219,7 +219,7 @@ class PickleQuotes extends MacroTransform {
                     case lr: LazyRef => lr
                     case _ => mapOver(t)
                 }
-                processedTypeRefs.add(typeRef)
+                processedTypeRefs.put(typeRef)
                 val newLo =
                   RecType.closeOver(typeRefRemapper(_).apply(atVariance(-variance)(apply(lo))))
                 val newHi =

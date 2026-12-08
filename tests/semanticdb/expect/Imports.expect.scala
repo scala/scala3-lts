@@ -30,7 +30,7 @@ import scala.concurrent.ExecutionContext/*->scala::concurrent::ExecutionContext.
 
 object Instances/*<-_empty_::Instances.*/ {
   given intOrd/*<-_empty_::Instances.intOrd.*/: Ordering/*->scala::package.Ordering#*/[Int/*->scala::Int#*/] = ???/*->scala::Predef.`???`().*/
-  given listOrd/*<-_empty_::Instances.listOrd().*/: [T/*<-_empty_::Instances.listOrd().[T]*/: Ordering/*->scala::package.Ordering#*//*->_empty_::Instances.listOrd().[T]*//*<-_empty_::Instances.listOrd().(evidence$1)*/] => Ordering/*->scala::package.Ordering#*/[List/*->scala::package.List#*/[T/*->_empty_::Instances.listOrd().[T]*/]] = ???/*->scala::Predef.`???`().*/
+  given listOrd/*<-_empty_::Instances.listOrd().*/[T/*<-_empty_::Instances.listOrd().[T]*//*<-_empty_::Instances.listOrd().(evidence$1)*/: Ordering/*->scala::package.Ordering#*/]: Ordering/*->scala::package.Ordering#*/[List/*->scala::package.List#*/[T/*->_empty_::Instances.listOrd().[T]*/]] = ???/*->scala::Predef.`???`().*/
   given ec/*<-_empty_::Instances.ec.*/: ExecutionContext/*->scala::concurrent::ExecutionContext#*/ = ???/*->scala::Predef.`???`().*/
 }
 
@@ -40,7 +40,7 @@ import AGivens/*->_empty_::AGivens.*/.given Givens/*->_empty_::Givens.*/.A/*->_e
 import AGivens/*->_empty_::AGivens.*/.given
 
 object GivenExports/*<-_empty_::GivenExports.*/ {
-  export AGivens/*->_empty_::AGivens.*/.{a/*->_empty_::AGivens.a.*//*<-_empty_::GivenExports.a().*/, given B/*->_empty_::Givens.B#*/}
+  export AGivens/*->_empty_::AGivens.*/.{a/*->_empty_::AGivens.a.*//*<-_empty_::GivenExports.a.*/, given B/*->_empty_::Givens.B#*/}
 }
 
 object Aliases/*<-_empty_::Aliases.*/ {
@@ -73,7 +73,7 @@ def reflectImports/*<-_empty_::Imports$package.reflectImports().*/(using q/*<-_e
   import q/*->_empty_::Imports$package.reflectImports().(q)*/.reflect/*->scala::quoted::Quotes#reflect.*/.{Term/*->scala::quoted::Quotes#reflectModule#Term.*//*->scala::quoted::Quotes#reflectModule#Term#*/, TypeRepr/*->scala::quoted::Quotes#reflectModule#TypeRepr.*//*->scala::quoted::Quotes#reflectModule#TypeRepr#*/}
 
 object MoreExports/*<-_empty_::MoreExports.*/ {
-  export AGivens/*->_empty_::AGivens.*/.{a/*->_empty_::AGivens.a.*/ as aa/*<-_empty_::MoreExports.aa().*/}
+  export AGivens/*->_empty_::AGivens.*/.{a/*->_empty_::AGivens.a.*/ as aa/*<-_empty_::MoreExports.aa.*/}
   export Givens/*->_empty_::Givens.*/.B/*->_empty_::Givens.B#*//*<-_empty_::MoreExports.B#*/
   export Plain/*->_empty_::Plain.*/.C/*->_empty_::Plain.C#*//*<-_empty_::MoreExports.C#*/
   export ZGivens/*->_empty_::ZGivens.*/.{AA/*->_empty_::ZGivens.AA#*/ as _, *}
@@ -89,7 +89,7 @@ class Facade/*<-_empty_::Facade#*/(c/*<-_empty_::Facade#c.*//*<-_empty_::Facade#
 }
 
 object ClasspathExports/*<-_empty_::ClasspathExports.*/ {
-  export scala.util.control.NonFatal/*->scala::util::control::NonFatal.*//*<-_empty_::ClasspathExports.NonFatal().*/
+  export scala.util.control.NonFatal/*->scala::util::control::NonFatal.*//*<-_empty_::ClasspathExports.NonFatal.*/
   export scala.runtime.EnumValue/*->scala::runtime::EnumValue#*//*<-_empty_::ClasspathExports.EnumValue#*/
 }
 
@@ -143,7 +143,7 @@ class Arrow2/*<-_empty_::Arrow2#*/(v/*<-_empty_::Arrow2#v.*//*<-_empty_::Arrow2#
 }
 
 object HashMapExports/*<-_empty_::HashMapExports.*/ {
-  export scala.collection.immutable.HashMap/*->scala::collection::immutable::HashMap.*//*->scala::collection::immutable::HashMap#*//*<-_empty_::HashMapExports.HashMap().*//*<-_empty_::HashMapExports.HashMap#*/
+  export scala.collection.immutable.HashMap/*->scala::collection::immutable::HashMap.*//*->scala::collection::immutable::HashMap#*//*<-_empty_::HashMapExports.HashMap.*//*<-_empty_::HashMapExports.HashMap#*/
 }
 
 object AnnotExports/*<-_empty_::AnnotExports.*/ {
@@ -159,5 +159,5 @@ object Keywords/*<-_empty_::Keywords.*/ {
 }
 
 object KeywordExports/*<-_empty_::KeywordExports.*/ {
-  export Keywords/*->_empty_::Keywords.*/.{`type`/*->_empty_::Keywords.type.*//*<-_empty_::KeywordExports.type().*/}
+  export Keywords/*->_empty_::Keywords.*/.{`type`/*->_empty_::Keywords.type.*//*<-_empty_::KeywordExports.type.*/}
 }
