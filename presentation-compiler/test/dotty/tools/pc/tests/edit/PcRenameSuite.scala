@@ -113,11 +113,11 @@ class PcRenameSuite extends BasePcRenameSuite:
          |}
          |""".stripMargin,
       """|class User{
-         |  def newName(name : String) = name
+         |  def ::(name : String) = name
          |}
          |object Main{
          |  val user = new User()
-         |  "" newName user
+         |  "" :: user
          |}
          |""".stripMargin,
       newName = "newName"
@@ -567,7 +567,7 @@ class PcRenameSuite extends BasePcRenameSuite:
          |  def unary_+ : User = this
          |}
          |val user = User()
-         |unary_+user
+         |+user
          |""".stripMargin,
       newName = "unary_+"
     )
@@ -596,7 +596,7 @@ class PcRenameSuite extends BasePcRenameSuite:
          |  def unary_+ : User = this
          |}
          |val user = User()
-         |unary_+user
+         |+user
          |""".stripMargin,
       newName = "unary_+"
     )
@@ -610,10 +610,10 @@ class PcRenameSuite extends BasePcRenameSuite:
          |-user
          |""".stripMargin,
       """|class User {
-         |  def neg : User = this
+         |  def unary_- : User = this
          |}
          |val user = User()
-         |neguser
+         |-user
          |""".stripMargin,
       newName = "neg"
     )
@@ -627,10 +627,10 @@ class PcRenameSuite extends BasePcRenameSuite:
          |-user
          |""".stripMargin,
       """|class User {
-         |  def unary_* : User = this
+         |  def unary_- : User = this
          |}
          |val user = User()
-         |unary_*user
+         |-user
          |""".stripMargin,
       newName = "unary_*"
     )
@@ -656,7 +656,7 @@ class PcRenameSuite extends BasePcRenameSuite:
       """|class Vec
          |extension (v: Vec) def unary_- : Vec = v
          |val vec = Vec()
-         |unary_-vec
+         |-vec
          |""".stripMargin,
       newName = "unary_-"
     )
@@ -681,10 +681,10 @@ class PcRenameSuite extends BasePcRenameSuite:
          |1 +: user
          |""".stripMargin,
       """|class User {
-         |  def prepend(n: Int): User = this
+         |  def +:(n: Int): User = this
          |}
          |val user = User()
-         |1 prepend user
+         |1 +: user
          |""".stripMargin,
       newName = "prepend"
     )
@@ -720,10 +720,10 @@ class PcRenameSuite extends BasePcRenameSuite:
          |user prepend 1
          |""".stripMargin,
       """|class User {
-         |  def +:(n: Int): User = this
+         |  def prepend(n: Int): User = this
          |}
          |val user = User()
-         |user +: 1
+         |user prepend 1
          |""".stripMargin,
       newName = "+:"
     )
