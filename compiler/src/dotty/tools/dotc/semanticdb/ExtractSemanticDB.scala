@@ -311,6 +311,7 @@ private[semanticdb] object ExtractSemanticDB:
             case tree        => traverse(tree)
 
     override def traverse(tree: Tree)(using Context): Unit =
+      synth.claimFor(tree).foreach(synthetics.addOne)
 
       tree match
         case tree: DefTree if tree.symbol.exists =>
