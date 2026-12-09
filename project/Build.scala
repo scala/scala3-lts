@@ -26,7 +26,7 @@ import scala.util.Properties.isJavaAtLeast
 import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport._
 import org.scalajs.linker.interface.{ModuleInitializer, StandardConfig}
 
-import dotty.tools.sbtplugin.CoursierUserAgent
+import dotty.tools.sbtplugin.UserAgent
 
 object DottyJSPlugin extends AutoPlugin {
   import Build._
@@ -293,7 +293,7 @@ object Build {
     javaOptions ++= "-XX:MaxJavaStackTraceDepth=1000000" :: agentOptions,
 
     // Tests resolve dependencies with coursier, so they need to identify themselves to Maven Central too
-    javaOptions ++= CoursierUserAgent.javaOptions,
+    javaOptions ++= UserAgent.javaOptions,
 
     excludeLintKeys ++= Set(
       // We set these settings in `commonSettings`, if a project
@@ -1873,7 +1873,7 @@ object Build {
         "-Dplugin.scala2ForJSVersion=2.13.13",
         "-Dplugin.scalaJSVersion=" + scalaJSVersion,
         "-Dsbt.boot.directory=" + ((ThisBuild / baseDirectory).value / ".sbt-scripted").getAbsolutePath // Workaround sbt/sbt#3469
-      ) ++ CoursierUserAgent.javaOptions,
+      ) ++ UserAgent.javaOptions,
       // Pass along ivy home and repositories settings to sbt instances run from the tests
       scriptedLaunchOpts ++= {
         val repositoryPath = (io.Path.userHome / ".sbt" / "repositories").absolutePath
@@ -1910,7 +1910,7 @@ object Build {
         "-Dplugin.sbtDottyVersion=" + sbtDottyVersion,
         "-Ddotty.communitybuild.dir=" + baseDirectory.value / "target",
         "-Dsbt.boot.directory=" + ((ThisBuild / baseDirectory).value / ".sbt-scripted").getAbsolutePath // Workaround sbt/sbt#3469
-      ) ++ CoursierUserAgent.javaOptions,
+      ) ++ UserAgent.javaOptions,
       // Pass along ivy home and repositories settings to sbt instances run from the tests
       scriptedLaunchOpts ++= {
         val repositoryPath = (io.Path.userHome / ".sbt" / "repositories").absolutePath
