@@ -145,6 +145,9 @@ object Spans {
 
     def ==(that: Span): Boolean = this.coords == that.coords
     def !=(that: Span): Boolean = this.coords != that.coords
+
+    def startsAfter(idx: Int): Boolean = this.exists && this.start > idx
+    def pointsBefore(that: Span): Boolean = this.exists && that.startsAfter(this.point)
   }
 
   private def fromOffsets(start: Int, end: Int, pointDelta: Int) =
@@ -153,6 +156,10 @@ object Spans {
       (start & StartEndMask).toLong |
       ((end & StartEndMask).toLong << StartEndBits) |
       (pointDelta.toLong << (StartEndBits * 2)))
+
+  private def fromOffsetsTruncated(start: Int, end: Int, pointDelta: Int) =
+    val truncate = pointDelta >= SyntheticPointDelta || pointDelta < 0
+    fromOffsets(start, end, if truncate then 0 else pointDelta)
 
   /** A synthetic span with given start and end */
   def Span(start: Int, end: Int): Span =
@@ -166,6 +173,12 @@ object Spans {
 
   /** A synthetic zero-extent span that starts and ends at given `start`. */
   def Span(start: Int): Span = Span(start, start)
+
+  def SpanAfterStart(start: Int, endDelta: Int): Span =
+    Span(start, start + endDelta)
+
+  def SpanAfterStart(start: Int, endDelta: Int, pointDelta: Int): Span =
+    fromOffsetsTruncated(start, start + endDelta, pointDelta)
 
   /** A sentinel for a non-existing span */
   val NoSpan: Span = Span(1, 0)

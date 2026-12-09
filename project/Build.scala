@@ -481,7 +481,7 @@ object Build {
     // need the output of that task to compile scaladoc. But we can include it
     // in the `scalaInstance` of the `doc` task which allows us to run
     // `scala3-library-bootstrapped/doc` for example.
-    doc / scalaInstance := {
+    Compile / doc / scalaInstance := {
       val externalDeps = (LocalProject("scaladoc") / Compile / externalDependencyClasspath).value.map(_.data)
       val scalaDoc = (LocalProject("scaladoc") / Compile / packageBin).value
       val docJars = Array(scalaDoc) ++ externalDeps
@@ -1954,7 +1954,9 @@ object Build {
         val pluginText =
           s"""updateOptions in Global ~= (_.withLatestSnapshots(false))
              |addSbtPlugin("ch.epfl.lamp" % "sbt-community-build" % "$sbtCommunityBuildVersion")
-             |addSbtPlugin("org.scala-js" % "sbt-scalajs" % "$scalaJSVersion")""".stripMargin
+             |addSbtPlugin("org.scala-js" % "sbt-scalajs" % "$scalaJSVersion")
+             |// Since sbt 1.12, only `doc / compilers` has scaladoc on its classpath; sbt-unidoc < 0.6.1 uses `Compile / compilers`
+             |addSbtPlugin("com.github.sbt" % "sbt-unidoc" % "0.6.1")""".stripMargin
         IO.write(baseDirectory.value / "sbt-injected-plugins", pluginText)
         IO.write(baseDirectory.value / "scala3-bootstrapped.version", dottyVersion)
         IO.delete(baseDirectory.value / "dotty-community-build-deps")  // delete any stale deps file
