@@ -4039,3 +4039,15 @@ final class VarianceInSpecializedTraitsLimitation(using Context)
        |
        |If you accept this limitation you can silence this warning with @nowarn.
     """
+
+final class InferUnionWarning(tp: Type)(using Context)
+  extends Message(ErrorMessageID.InferUnionWarningID):
+
+  def kind: MessageKind = MessageKind.Type
+
+  def msg(using Context): String =
+    i"""A type argument was inferred to be union type $tp
+       |This may indicate a programming error.
+       |"""
+
+  def explain(using Context): String = ""

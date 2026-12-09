@@ -16,7 +16,7 @@ import StdNames.nme
 import config.Config
 import config.Feature.sourceVersion
 import collection.mutable
-import reporting.{Profile, NoProfile}
+import reporting.Profile
 import dotty.tools.tasty.TastyFormat.ASTsSection
 
 class TreePickler(pickler: TastyPickler, attributes: Attributes) {
@@ -46,7 +46,7 @@ class TreePickler(pickler: TastyPickler, attributes: Attributes) {
    */
   private val docStrings = util.EqHashMap[untpd.MemberDef, Comment]()
 
-  private var profile: Profile = NoProfile
+  private var profile: Profile = Profile.None
 
   private val isOutlinePickle: Boolean = attributes.isOutline
   private val isJavaPickle: Boolean = attributes.isJava
