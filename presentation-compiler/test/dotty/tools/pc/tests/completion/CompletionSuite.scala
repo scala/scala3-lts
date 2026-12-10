@@ -2345,3 +2345,13 @@ class CompletionSuite extends BaseCompletionSuite:
          |""".stripMargin,
       "Monadic test"
     )
+
+  @Test def `backtick-lambda-param-name` =
+    check(
+      """|object Main {
+         |  List(1).map(`aa@@` => 1)
+         |}
+         |""".stripMargin,
+      "",
+      filter = _.startsWith("aa")
+    )
