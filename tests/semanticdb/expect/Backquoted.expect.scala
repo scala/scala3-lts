@@ -31,7 +31,7 @@ object Uses/*<-backquoted::Uses.*/:
   val u1/*<-backquoted::Uses.u1.*/ = Defs/*->backquoted::Defs.*/.`a`/*->backquoted::Defs.a.*/ +/*->scala::Int#`+`(+4).*/ Defs/*->backquoted::Defs.*/.a/*->backquoted::Defs.a.*/
   val u2/*<-backquoted::Uses.u2.*/ = Defs/*->backquoted::Defs.*/.c/*->backquoted::Defs.c().*/(`pp`/*->backquoted::Defs.c().(pp)*/ = 1)
   val u3/*<-backquoted::Uses.u3.*/ = Defs/*->backquoted::Defs.*/.c/*->backquoted::Defs.c().*/(pp/*->backquoted::Defs.c().(pp)*/ = 1)
-  val u4/*<-backquoted::Uses.u4.*/ = 1 `max`/*->scala::Int.max().*/ 2
+  val u4/*<-backquoted::Uses.u4.*/ = 1 `max`/*->scala::runtime::RichInt#max().*/ 2
 
 object Exports/*<-backquoted::Exports.*/:
   export Defs/*->backquoted::Defs.*/.{`a`/*->backquoted::Defs.a.*/ => `aa`/*<-backquoted::Exports.aa().*/}
