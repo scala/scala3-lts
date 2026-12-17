@@ -26,7 +26,7 @@ import scala.util.Properties.isJavaAtLeast
 import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport._
 import org.scalajs.linker.interface.{ModuleInitializer, StandardConfig}
 
-import dotty.tools.sbtplugin.UserAgent
+import dotty.tools.sbtplugin._
 
 object DottyJSPlugin extends AutoPlugin {
   import Build._
