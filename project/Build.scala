@@ -1983,7 +1983,8 @@ object Build {
           case _ =>
             Seq()
         }
-        sbtProps
+        // Likewise for the fallback to a mirror of Maven Central
+        sbtProps ++ MavenCentralFallback.sbtOptions((ThisBuild / baseDirectory).value)
       }
     )
 

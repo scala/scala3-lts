@@ -88,7 +88,8 @@ final case class MillCommunityProject(
     // uncomment once mill is released
     // if ignoreDocs then null else s"$baseCommand.docJar"
   override val runCommandsArgs = List("-i", "-D", s"dottyVersion=$compilerVersion")
-  override val environment = Map("MILL_VERSION" -> "0.10.5")
+  override val environment = Map("MILL_VERSION" -> "0.10.5") ++ 
+    Option(System.getProperty("coursier.repositories")).map("COURSIER_REPOSITORIES" -> _).toMap
 
 val sbt1Version = "1.13.2"
 
@@ -126,9 +127,12 @@ final case class SbtCommunityProject(
 
   override val runCommandsArgs: List[String] =
     // Run the sbt command with the compiler version and sbt plugin set in the build
-    val sbtProps = Option(System.getProperty("sbt.ivy.home")) match
-      case Some(ivyHome) => List(s"-Dsbt.ivy.home=$ivyHome")
-      case _ => Nil
+    val sbtProps =
+      for
+        // `sbt.repository.config` makes a mirror of Maven Central a fallback repository (see `MavenCentralFallback` in the build)
+        prop <- List("sbt.ivy.home", "sbt.repository.config")
+        value <- Option(System.getProperty(prop))
+      yield s"-D$prop=$value"
     extraSbtArgs ++ sbtProps ++ SbtCommunityProject.userAgentProps++ List(
       "-sbt-version", sbt1Version,
       "-Dsbt.supershell=false",
