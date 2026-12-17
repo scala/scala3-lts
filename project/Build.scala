@@ -1878,7 +1878,7 @@ object Build {
         "-Dplugin.scala2ForJSVersion=2.13.13",
         "-Dplugin.scalaJSVersion=" + scalaJSVersion,
         "-Dsbt.boot.directory=" + ((ThisBuild / baseDirectory).value / ".sbt-scripted").getAbsolutePath // Workaround sbt/sbt#3469
-      ) ++ UserAgent.javaOptions,
+      ) ++ UserAgent.javaOptions ++ MavenCentralFallback.sbtOptions((ThisBuild / baseDirectory).value),
       // Pass along ivy home and repositories settings to sbt instances run from the tests
       scriptedLaunchOpts ++= {
         val repositoryPath = (io.Path.userHome / ".sbt" / "repositories").absolutePath
@@ -1915,7 +1915,7 @@ object Build {
         "-Dplugin.sbtDottyVersion=" + sbtDottyVersion,
         "-Ddotty.communitybuild.dir=" + baseDirectory.value / "target",
         "-Dsbt.boot.directory=" + ((ThisBuild / baseDirectory).value / ".sbt-scripted").getAbsolutePath // Workaround sbt/sbt#3469
-      ) ++ UserAgent.javaOptions,
+      ) ++ UserAgent.javaOptions ++ MavenCentralFallback.sbtOptions((ThisBuild / baseDirectory).value),
       // Pass along ivy home and repositories settings to sbt instances run from the tests
       scriptedLaunchOpts ++= {
         val repositoryPath = (io.Path.userHome / ".sbt" / "repositories").absolutePath
