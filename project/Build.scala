@@ -26,7 +26,7 @@ import scala.util.Properties.isJavaAtLeast
 import org.portablescala.sbtplatformdeps.PlatformDepsPlugin.autoImport._
 import org.scalajs.linker.interface.{ModuleInitializer, StandardConfig}
 
-import dotty.tools.sbtplugin.UserAgent
+import dotty.tools.sbtplugin._
 
 object DottyJSPlugin extends AutoPlugin {
   import Build._
@@ -294,6 +294,11 @@ object Build {
 
     // Tests resolve dependencies with coursier, so they need to identify themselves to Maven Central too
     javaOptions ++= UserAgent.javaOptions,
+    // ... and they fall back to a mirror of it
+    javaOptions ++= MavenCentralFallback.javaOptions,
+
+    // Keep the repositories we resolve from (see project/repositories) out of the POMs we publish
+    pomIncludeRepository := (_ => false),
 
     excludeLintKeys ++= Set(
       // We set these settings in `commonSettings`, if a project
@@ -1873,7 +1878,7 @@ object Build {
         "-Dplugin.scala2ForJSVersion=2.13.13",
         "-Dplugin.scalaJSVersion=" + scalaJSVersion,
         "-Dsbt.boot.directory=" + ((ThisBuild / baseDirectory).value / ".sbt-scripted").getAbsolutePath // Workaround sbt/sbt#3469
-      ) ++ UserAgent.javaOptions,
+      ) ++ UserAgent.javaOptions ++ MavenCentralFallback.sbtOptions((ThisBuild / baseDirectory).value),
       // Pass along ivy home and repositories settings to sbt instances run from the tests
       scriptedLaunchOpts ++= {
         val repositoryPath = (io.Path.userHome / ".sbt" / "repositories").absolutePath
@@ -1910,7 +1915,7 @@ object Build {
         "-Dplugin.sbtDottyVersion=" + sbtDottyVersion,
         "-Ddotty.communitybuild.dir=" + baseDirectory.value / "target",
         "-Dsbt.boot.directory=" + ((ThisBuild / baseDirectory).value / ".sbt-scripted").getAbsolutePath // Workaround sbt/sbt#3469
-      ) ++ UserAgent.javaOptions,
+      ) ++ UserAgent.javaOptions ++ MavenCentralFallback.sbtOptions((ThisBuild / baseDirectory).value),
       // Pass along ivy home and repositories settings to sbt instances run from the tests
       scriptedLaunchOpts ++= {
         val repositoryPath = (io.Path.userHome / ".sbt" / "repositories").absolutePath
@@ -1978,7 +1983,8 @@ object Build {
           case _ =>
             Seq()
         }
-        sbtProps
+        // Likewise for the fallback to a mirror of Maven Central
+        sbtProps ++ MavenCentralFallback.sbtOptions((ThisBuild / baseDirectory).value)
       }
     )
 

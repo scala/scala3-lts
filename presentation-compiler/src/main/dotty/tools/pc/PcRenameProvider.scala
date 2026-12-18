@@ -71,7 +71,7 @@ final class PcRenameProvider(
   )(tree: Tree | EndMarker, toAdjust: SourcePosition, sym: Option[Symbol]): l.TextEdit =
     val (pos, stripBackticks) = toAdjust.adjust(text, forRename = true)
     if soughtUnaryOps.nonEmpty && pos.span.isCorrect &&
-      soughtUnaryOps(sourceText.substring(pos.start, pos.end))
+      soughtUnaryOps(sourceText.substring(pos.start, pos.end).nn)
     then if newUnaryOp.isEmpty then Refused else l.TextEdit(pos.toLsp, newUnaryOp)
     else if flipsAssociativity && isInfix(tree, pos.start) then Refused
     else l.TextEdit(pos.toLsp, if stripBackticks then plainNewName else newName)
