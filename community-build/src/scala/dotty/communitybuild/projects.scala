@@ -79,7 +79,10 @@ sealed case class MillCommunityProject(
     // uncomment once mill is released
     // if ignoreDocs then null else s"$baseCommand.docJar"
   override val runCommandsArgs = List("-i", "-D", s"dottyVersion=$compilerVersion")
-  override val environment = Map.empty
+  // Mill resolves from the default repositories of coursier: the ones set for this JVM,
+  // which fall back to a mirror of Maven Central (see `MavenCentralFallback` in the build)
+  override val environment =
+    Option(System.getProperty("coursier.repositories")).map("COURSIER_REPOSITORIES" -> _).toMap
 
 val sbt1Version = "1.13.2"
 val sbt2Version = "2.1.2"
@@ -118,9 +121,12 @@ final case class SbtCommunityProject(
 
   override val runCommandsArgs: List[String] =
     // Run the sbt command with the compiler version and sbt plugin set in the build
-    val sbtProps = Option(System.getProperty("sbt.ivy.home")) match
-      case Some(ivyHome) => List(s"-Dsbt.ivy.home=$ivyHome")
-      case _ => Nil
+    val sbtProps =
+      for
+        // `sbt.repository.config` makes a mirror of Maven Central a fallback repository (see `MavenCentralFallback` in the build)
+        prop <- List("sbt.ivy.home", "sbt.repository.config")
+        value <- Option(System.getProperty(prop))
+      yield s"-D$prop=$value"
     // sbt 2.x defaults to the native thin client (sbtn), which joins its arguments into a single command line,
     // so `-D` options with spaces in their value (like the user agent) get split. Run the server in the foreground instead.
     val serverArgs = if sbtVersion.startsWith("2.") then List("--server") else Nil
