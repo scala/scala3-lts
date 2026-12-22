@@ -24,7 +24,6 @@ import java.io.PrintWriter
 
 import scala.collection.mutable
 import scala.util.hashing.MurmurHash3
-import dotty.tools.dotc.util.chaining.*
 
 /** This phase sends a representation of the API of classes to sbt via callbacks.
  *
@@ -156,10 +155,16 @@ private class ExtractAPICollector(using Context) extends ThunkHolder {
    */
   private val seenInlineCache = mutable.HashSet.empty[Symbol]
 
-  /** This cache is optional, it avoids recomputing hashes of inline "Body" annotations,
+  /** The inline definitions referenced so far within the call chain starting from the "origin" inline
+   *  definition whose "Body" annotation is being hashed.
+   *  Precondition: the buffer is empty whenever we hash a new "origin" inline "Body" annotation.
+   */
+  private val inlineRefs = mutable.ListBuffer.empty[api.ClassDefinition]
+
+  /** This cache is optional, it avoids recomputing the representations of inline "Body" annotations,
    *  e.g. when a concrete inline method is inherited by a subclass.
    */
-  private val inlineBodyCache = mutable.HashMap.empty[Symbol, Int]
+  private val inlineBodyCache = mutable.HashMap.empty[Symbol, List[api.Annotation]]
 
   private val allNonLocalClassesInSrc = new mutable.HashSet[xsbti.api.ClassLike]
   private val _mainClasses = new mutable.HashSet[String]
@@ -670,11 +675,16 @@ private class ExtractAPICollector(using Context) extends ThunkHolder {
         assert(seenInlineCache.add(s)) // will fail if already seen, guarded by treeHash
         treeHash(inlineBody, inlineOrigin)
 
-      val inlineHash =
-        if inlineOrigin.exists then hash(inlineOrigin)
-        else inlineBodyCache.getOrElseUpdate(s, hash(inlineOrigin = s).tap(_ => seenInlineCache.clear()))
-
-      annots += marker(inlineHash.toString)
+      if inlineOrigin.exists then
+        annots += marker(hash(inlineOrigin).toString)
+      else
+        annots ++= inlineBodyCache.getOrElseUpdate(s, {
+          val bodyMarker = marker(hash(inlineOrigin = s).toString)
+          val refsMarker = Option.when(inlineRefs.nonEmpty)(inlineRefsMarker(inlineRefs.toList))
+          seenInlineCache.clear()
+          inlineRefs.clear()
+          bodyMarker :: refsMarker.toList
+        })
 
     end if
 
@@ -690,6 +700,19 @@ private class ExtractAPICollector(using Context) extends ThunkHolder {
 
     annots.toList
   }
+
+  /** Represent the inline definitions referenced by an inline "Body" annotation
+   *  as a synthetic annotation, for Zinc to hash them along with it.
+   */
+  private def inlineRefsMarker(refs: List[api.ClassDefinition]): api.Annotation =
+    // Zinc does not hash the private definitions of a structure
+    val public = refs.map:
+      case ref: api.Def => ref.withAccess(Constants.public)
+      case ref: api.Val => ref.withAccess(Constants.public)
+      case ref => ref
+    val structure = api.Structure.of(
+      api.SafeLazy.strict(Array[api.Type]()), api.SafeLazy.strict(public.toArray), api.SafeLazy.strict(Array[api.ClassDefinition]()))
+    api.Annotation.of(structure, Array())
 
   /** Produce a hash for a tree that is as stable as possible:
    *  it should stay the same across compiler runs, compiler instances,
@@ -750,7 +773,9 @@ private class ExtractAPICollector(using Context) extends ThunkHolder {
               // An inline method that calls another inline method will eventually inline the call
               // at a non-inline callsite, in this case if the implementation of the nested call
               // changes, then the callsite will have a different API, we should hash the definition
-              h = MurmurHash3.mix(h, apiDefinition(sym, inlineOrigin).hashCode)
+              // The hashing is left to Zinc: the `hashCode` of an API definition includes
+              // identity-based enum hashes, which are not stable across JVMs.
+              inlineRefs += apiDefinition(sym, inlineOrigin)
           case _ =>
 
       // FIXME: If `p` is a tree we should probably take its type into account
