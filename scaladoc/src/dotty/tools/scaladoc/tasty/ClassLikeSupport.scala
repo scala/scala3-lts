@@ -181,8 +181,8 @@ trait ClassLikeSupport:
         dd.rhs.map(unwrap).map(_.tpe.termSymbol).filter(_.exists).map(_.tree).flatMap {
           case v: ValDef if v.symbol.flags.is(Flags.Module) && !v.symbol.flags.is(Flags.Synthetic) =>
             // An exported object is documented as a val of the object's type, declared at the export clause
-            val sig = v.tpt.tpe.asSignature(c, c.symbol)
-            Some(v.symbol.owner -> mkMember(c.symbol, dd.symbol, Kind.Val, sig)())
+            val sig = v.tpt.tpe.asSignature(c)
+            Some(v.symbol.owner -> mkMember(dd.symbol, Kind.Val, sig)())
           case other => parseMember(c)(other).map(other.symbol.owner -> _)
         }.map { (originalOwner, m) => m
           .withDRI(dd.symbol.dri)
