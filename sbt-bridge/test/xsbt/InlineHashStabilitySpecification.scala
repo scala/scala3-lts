@@ -54,7 +54,8 @@ class InlineHashStabilitySpecification:
   private def assertStableHash(src: String): Unit =
     def isolatedHash: Any =
       val classpath = System.getProperty("java.class.path").split(File.pathSeparator).map(File(_).toURI.toURL)
-      val loader = new URLClassLoader(classpath, ClassLoader.getPlatformClassLoader)
+      // The platform class loader; `ClassLoader.getPlatformClassLoader` does not exist on JDK 8
+      val loader = new URLClassLoader(classpath, ClassLoader.getSystemClassLoader.getParent)
       try
         loader.loadClass(classOf[InlineHashStabilitySpecification].getName)
           .getMethod("hash", classOf[String])
