@@ -4,7 +4,7 @@ trait Branch[F[_]]:
   def name: String
 
 object Branch:
-  given optionBranch: Branch[Option]:
+  given optionBranch: Branch[Option] with
     def name = "option"
   object Syntax
 

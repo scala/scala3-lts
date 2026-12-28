@@ -146,3 +146,7 @@ i21390.TrieMap.scala
 
 # Type widening in transparent inline differs after unpickling (path-dependent type vs wildcard)
 i26624-dotty-cps-async.scala
+
+# type selected through an inline accessor is printed differently after unpickling
+i27874.scala
+i27874b

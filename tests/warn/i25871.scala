@@ -7,7 +7,7 @@ def y[A: X.B] = ???
 object X {
   trait B[A]
   object B {
-    given [A] => B[A]
+    given [A]: B[A] with {}
   }
 }
 
@@ -16,9 +16,9 @@ object lib:
   trait Dec[A]
   object Dec:
     given Dec[Long] = new Dec[Long] {}
-    given [T] => Dep[T] => Dec[T]
+    given [T](using Dep[T]): Dec[T] with {}
   object Givens:
-    given Dep[Int]
+    given Dep[Int] with {}
 
   def make[A](using Dec[A]): Int = 1
 end lib
