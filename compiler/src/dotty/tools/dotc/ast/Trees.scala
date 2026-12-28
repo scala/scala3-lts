@@ -455,18 +455,21 @@ object Trees {
       case _ =>
         super.denot
 
-    def nameSpan(using Context): Span =
+    def nameSpan(using Context): Span = nameSpanOf(name)
+
+    /** The span of `srcName` where the source writes this `Select`'s name */
+    def nameSpanOf(srcName: Name)(using Context): Span =
       if span.exists then
         val point = span.point
         if name.toTermName == nme.ERROR then
           Span(point)
         else if span.pointsBefore(qualifier.span) then // e.g. right associative
-          val realName = name.stripModuleClassSuffix.lastPart
+          val realName = srcName.stripModuleClassSuffix.lastPart
           // the source writes a prefix operator without `unary_`
           val extra = if realName.startsWith(nme.UNARY_PREFIX.toString) then nme.UNARY_PREFIX.toString.length else 0
           SpanAfterStart(span.start, realName.length - extra, point - span.start)
         else if span.pointMayBeIncorrect then
-          val realName = name.stripModuleClassSuffix.lastPart
+          val realName = srcName.stripModuleClassSuffix.lastPart
           val probablyPoint = span.end - realName.length
           Span(probablyPoint, span.end, probablyPoint)
         else Span(point, span.end, point)
