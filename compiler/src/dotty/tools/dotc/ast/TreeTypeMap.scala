@@ -117,7 +117,7 @@ class TreeTypeMap(
           if needsIdent(sel.tpe) then
             ref(sel.tpe.asInstanceOf[TermRef]).withSpan(sel.span)
           else
-            super.transform(sel)
+            typer.Applications.mapSignaturePolymorphicFn(super.transform(sel))(mapType)
         case app: Apply =>
           super.transform(app)
         case blk @ Block(stats, expr) =>
