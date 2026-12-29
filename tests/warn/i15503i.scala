@@ -1,6 +1,6 @@
 //> using options -Wunused:all -Wconf:name=InlinedAnonClassWarning:s
-
-import collection.mutable.{Map => MutMap} // warn
+import scala.language.unsafeNulls
+import collection.mutable.{Map as MutMap} // warn
 import collection.mutable.Set // warn
 
 class A {
