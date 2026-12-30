@@ -6366,7 +6366,7 @@ Language => Scala
 Symbols => 559 entries
 Occurrences => 1014 entries
 Diagnostics => 8 entries
-Synthetics => 85 entries
+Synthetics => 86 entries
 
 Symbols:
 example/AnonymousMembers. => final object AnonymousMembers extends Object { self: AnonymousMembers.type => +2 decls }
@@ -7344,7 +7344,7 @@ Occurrences:
 [109:60..109:66): String -> scala/Predef.String#
 [110:6..110:13): contact <- example/SelectableCalls.contact.
 [110:16..110:19): Rec -> example/SelectableCalls.Rec#
-[110:27..110:29): -> -> scala/Predef.`->`().
+[110:27..110:29): -> -> scala/Predef.ArrowAssoc#`->`().
 [110:38..110:50): asInstanceOf -> scala/Any#asInstanceOf().
 [110:51..110:58): Contact -> example/SelectableCalls.Contact#
 [111:2..111:9): contact -> example/SelectableCalls.contact.
@@ -7985,7 +7985,8 @@ Synthetics:
 [106:25..106:36):elems.toMap => *[String, Any]
 [106:25..106:36):elems.toMap => *(refl[Tuple2[String, Any]])
 [107:43..107:55):fields(name) => apply(*)
-[110:27..110:29):-> => *[String]
+[110:20..110:29):"name" -> => *[String]
+[110:20..110:26):"name" => ArrowAssoc[String](*)
 [131:37..131:41):List => *.apply[Int]
 [131:37..131:50):List(1, 2, 3) => List.apply[Int](*)
 [132:28..132:35):f.xs(0) => apply(*)
