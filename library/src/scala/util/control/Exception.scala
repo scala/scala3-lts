@@ -120,7 +120,8 @@ import caps.unsafe.unsafeAssumePure
  *  ```
  *
  *  ```scala sc-hidden sc-name:exception-imports-5
- *  import scala.util.control.Exception._
+ *  import scala.language.unsafeNulls
+ *  import scala.util.control.Exception.*
  *  ```
  *
  *  Compose multiple `Catch`s with `or` to build a `Catch` that provides default values varied by exception.
