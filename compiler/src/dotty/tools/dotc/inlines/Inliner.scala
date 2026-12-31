@@ -627,6 +627,18 @@ class Inliner(val call: tpd.Tree)(using Context):
 
   val reducer = new InlineReducer(this)
 
+  /** If `tp` selects a private term member of `C` on `C.this` that is not a member of the
+   *  this-proxy for `C` (typed by a subclass of `C`), extract the same selection
+   *  with (`C_this.type & C`) as the prefix instead.
+   */
+  private object PrivateMemberView:
+    def unapply(tp: NamedType): Option[Type] = tp.prefix match
+      case pre: ThisType if tp.symbol.is(Private, butNot = TypeParam) && tp.symbol.owner == pre.cls =>
+        thisProxy.get(pre.cls).collect:
+          case proxy if !proxy.member(tp.name).hasAltWith(_.symbol == tp.symbol) =>
+            tp.derivedSelect(AndType(proxy, proxy.widen.baseType(pre.cls)))
+      case _ => None
+
   /** The Inlined node representing the inlined call */
   def inlined(rhsToInline: tpd.Tree): (List[MemberDef], Tree) =
 
@@ -686,6 +698,7 @@ class Inliner(val call: tpd.Tree)(using Context):
           override def stopAt =
             if opaqueProxies.isEmpty then StopAt.Static else StopAt.Package
           def apply(t: Type) = t match {
+            case PrivateMemberView(selection) => selection
             case t: ThisType => thisProxy.getOrElse(t.cls, t)
             case t: TypeRef => paramProxy.getOrElse(t, mapOver(t))
             case t: SingletonType =>
