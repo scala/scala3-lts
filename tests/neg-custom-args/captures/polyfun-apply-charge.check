@@ -7,13 +7,13 @@
    |                      Note that capability `pf` cannot flow into capture set {}.
    |
    | longer explanation available when compiling with `-explain`
--- [E007] Type Mismatch Error: tests/neg-custom-args/captures/polyfun-apply-charge.scala:11:28 -------------------------
+-- [E007] Type Mismatch Error: tests/neg-custom-args/captures/polyfun-apply-charge.scala:11:34 -------------------------
 11 |  val b: () -> () -> Unit = () => pf.apply[Int] // error, was ok
-   |                            ^^^^^^^^^^^^^^^^^^^
-   |                            Found:    () ->{pf} () -> Unit
-   |                            Required: () -> () -> Unit
+   |                                  ^^^^^^^^^^^^^
+   |                                  Found:    () ->{pf} Unit
+   |                                  Required: () -> Unit
    |
-   |                            Note that capability `pf` cannot flow into capture set {}.
+   |                                  Note that capability `pf` cannot flow into capture set {}.
    |
    | longer explanation available when compiling with `-explain`
 -- [E007] Type Mismatch Error: tests/neg-custom-args/captures/polyfun-apply-charge.scala:12:22 -------------------------

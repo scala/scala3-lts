@@ -5,6 +5,6 @@ class File:
 
 def test(f: File^, pf: ([T] -> () -> Unit)^{f}, pc: ([C^] -> () -> Unit)^{f}, pure: [T] -> () -> Unit): Unit =
   val a: () ->{f} Unit = () => pf[Int]()
-  val b: () ->{pf} () -> Unit = () => pf.apply[Int]
+  val b: () ->{pf} () ->{pf} Unit = () => pf.apply[Int] // eta-expands to `() => pf.apply[Int]()`
   val c: () ->{f} Unit = () => pc[{}]()
   val d: () -> Unit = () => pure[Int]()

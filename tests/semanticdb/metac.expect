@@ -6363,7 +6363,7 @@ Schema => SemanticDB v4
 Uri => StructuralTypes.scala
 Text => empty
 Language => Scala
-Symbols => 559 entries
+Symbols => 561 entries
 Occurrences => 1014 entries
 Diagnostics => 8 entries
 Synthetics => 86 entries
@@ -6565,7 +6565,7 @@ example/SelfOverrides.b.(a) => param a: A
 example/SingletonPaths. => final object SingletonPaths extends Object { self: SingletonPaths.type => +6 decls }
 example/SingletonPaths.a. => val method a Object { abstract method close (): Unit }
 example/SingletonPaths.b. => val method b a.type
-example/SingletonPaths.builder. => val method builder Object { abstract method build (): String; abstract method add (param x: Int): local118.this.type }
+example/SingletonPaths.builder. => val method builder Object { abstract method build (): String; abstract method add (param x: Int): local120.this.type }
 example/SingletonPaths.f(). => method f (param x: t.A): Int
 example/SingletonPaths.f().(x) => param x: t.A
 example/SingletonPaths.t. => val method t Object { type A  <: Object { abstract method m => Int } }
@@ -6645,7 +6645,7 @@ example/StructuralCalls.pair. => val method pair Tuple2[Object { abstract method
 example/StructuralCalls.pair2. => val method pair2 Tuple2[Object { abstract method a => Int }, Object { abstract method a => String }]
 example/StructuralCalls.pair3. => val method pair3 Tuple2[Object { abstract val method a Int }, Object { abstract val method a String }]
 example/StructuralCalls.pair4. => val method pair4 Tuple2[Object { abstract method a => local38.this.type }, Object { abstract method a => Int }]
-example/StructuralCalls.pair5. => val method pair5 Tuple2[PolyFunction { abstract method apply [typeparam T ]: Function1[T, T] }, PolyFunction { abstract method apply [typeparam T ]: Function1[T, Int] }]
+example/StructuralCalls.pair5. => val method pair5 Tuple2[PolyFunction { abstract method apply [typeparam T ](param x$1: T): T }, PolyFunction { abstract method apply [typeparam T ](param x$1: T): Int }]
 example/StructuralCalls.pairOf(). => method pairOf (param i: Int): Tuple2[Object { abstract method a => Int }, Object { abstract method a => String }]
 example/StructuralCalls.pairOf().(i) => param i: Int
 example/StructuralCalls.pairOfId(). => method pairOfId [typeparam T ](param t: T): Tuple2[Object { abstract method a => T; abstract method id => Int }, Object { abstract method a => List[T]; abstract method id => Int }]
@@ -6779,155 +6779,157 @@ local36 => abstract val method a String
 local37 => abstract method a => local38.this.type
 local39 => abstract method a => Int
 local40 => typeparam T 
-local41 => abstract method apply [typeparam T ]: Function1[T, T]
-local42 => typeparam T 
-local43 => abstract method apply [typeparam T ]: Function1[T, Int]
-local44 => abstract method a => Int
-local45 => abstract method a => String
-local46 => abstract method a => T
-local47 => abstract method a => List[T]
+local41 => param x$1: T
+local42 => abstract method apply [typeparam T ](param x$1: T): T
+local43 => typeparam T 
+local44 => param x$1: T
+local45 => abstract method apply [typeparam T ](param x$1: T): Int
+local46 => abstract method a => Int
+local47 => abstract method a => String
 local48 => abstract method a => T
 local49 => abstract method a => List[T]
-local50 => abstract field a: => T
-local51 => abstract field a: => List[T]
+local50 => abstract method a => T
+local51 => abstract method a => List[T]
 local52 => abstract field a: => T
 local53 => abstract field a: => List[T]
-local54 => abstract method a => x.type
-local55 => abstract method a => Int
-local56 => abstract method id => Int
-local57 => abstract method a => T
+local54 => abstract field a: => T
+local55 => abstract field a: => List[T]
+local56 => abstract method a => x.type
+local57 => abstract method a => Int
 local58 => abstract method id => Int
-local59 => abstract method a => List[T]
-local60 => abstract method a => h.A
-local61 => abstract method a => Int
-local62 => abstract val method range Int
-local63 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
-local64 => val method range Int
-local65 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
-local67 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
-local68 => val method range Int
-local69 => param kw: Int
-local70 => method charge (param kw: Int): Int
-local71 => final class $anon extends Object with Vehicle { self: $anon => +4 decls }
-local73 => val local r: Object { abstract method title => String }
-local74 => val local r: Object { abstract field id: => Int; abstract field title: => String }
-local75 => abstract field id: => Int
-local76 => abstract field title: => String
-local77 => val local r: Int
-local78 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
-local79 => val method range Int
-local80 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
-local82 => abstract method send (param msg: String): Unit
-local83 => param msg: String
-local84 => abstract field url: => String
-local85 => abstract field db: => Object { abstract field url: => String }
+local59 => abstract method a => T
+local60 => abstract method id => Int
+local61 => abstract method a => List[T]
+local62 => abstract method a => h.A
+local63 => abstract method a => Int
+local64 => abstract val method range Int
+local65 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
+local66 => val method range Int
+local67 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
+local69 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
+local70 => val method range Int
+local71 => param kw: Int
+local72 => method charge (param kw: Int): Int
+local73 => final class $anon extends Object with Vehicle { self: $anon => +4 decls }
+local75 => val local r: Object { abstract method title => String }
+local76 => val local r: Object { abstract field id: => Int; abstract field title: => String }
+local77 => abstract field id: => Int
+local78 => abstract field title: => String
+local79 => val local r: Int
+local80 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
+local81 => val method range Int
+local82 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
+local84 => abstract method send (param msg: String): Unit
+local85 => param msg: String
 local86 => abstract field url: => String
-local87 => abstract method db (): Object { abstract field url: => String }
-local88 => abstract method byId (param id: Int): String
-local89 => abstract method close (): Unit
-local90 => abstract field get: => Object { abstract method close (): Unit }
-local91 => abstract field url: => String
-local92 => abstract method close (): Unit
-local93 => abstract method close (): Unit
-local94 => abstract method get => T
-local95 => abstract field get: => T
-local96 => abstract field get: => T
-local97 => abstract method close (): Unit
-local98 => abstract method close (): Unit
-local99 => abstract method flush (): Unit
+local87 => abstract field db: => Object { abstract field url: => String }
+local88 => abstract field url: => String
+local89 => abstract method db (): Object { abstract field url: => String }
+local90 => abstract method byId (param id: Int): String
+local91 => abstract method close (): Unit
+local92 => abstract field get: => Object { abstract method close (): Unit }
+local93 => abstract field url: => String
+local94 => abstract method close (): Unit
+local95 => abstract method close (): Unit
+local96 => abstract method get => T
+local97 => abstract field get: => T
+local98 => abstract field get: => T
+local99 => abstract method close (): Unit
 local100 => abstract method close (): Unit
-local101 => param x: Object { abstract method close (): Unit }
-local102 => param x: Object { abstract method close (): Unit }
-local103 => abstract method get => T
-local104 => abstract method close (): Unit
-local105 => abstract field get: => Object { abstract method close (): Unit }
+local101 => abstract method flush (): Unit
+local102 => abstract method close (): Unit
+local103 => param x: Object { abstract method close (): Unit }
+local104 => param x: Object { abstract method close (): Unit }
+local105 => abstract method get => T
+local106 => abstract method close (): Unit
 local107 => abstract field get: => Object { abstract method close (): Unit }
-local108 => abstract val method id Int
-local109 => abstract method x => Int
-local110 => abstract method x => Int
-local111 => abstract method inner => Object { abstract method x => Int }
-local112 => abstract val method city String
-local113 => abstract method close (): Unit
-local114 => abstract method m => Int
-local115 => type A  <: Object { abstract method m => Int }
-local116 => param x: Int
-local117 => abstract method add (param x: Int): local118.this.type
-local119 => abstract method build (): String
-local120 => abstract method a => Int
-local121 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
-local122 => val method range Int
-local123 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
-local125 => abstract method m => Int
-local126 => abstract method id => Int
-local127 => abstract method id => Int
-local128 => abstract type U  = Int
-local129 => abstract type T 
-local130 => abstract method w_= (param x$1: Int): Unit
-local131 => abstract field w: => Int
-local132 => abstract field v: Int
-local133 => abstract field wheels: Int
-local134 => abstract type A  = Int
-local135 => abstract method + (param n: Int): Num
-local136 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
-local137 => method m => Int
-local138 => var method x Int
-local139 => param x$1: Int
-local140 => var method x_= (param x$1: Int): Unit
-local141 => lazy val method l Int
-local142 => final class $anon extends Object with Vehicle { self: $anon => +6 decls }
-local144 => abstract field l: Int
-local145 => abstract method x_= (param x$1: Int): Unit
-local146 => abstract field x: Int
-local147 => abstract field m: => Int
-local148 => abstract method put (param a: A): Unit
-local149 => abstract method id => Int
-local150 => abstract method id => Int
-local151 => abstract method m => Int
-local152 => typeparam T 
-local153 => abstract method name => String
-local154 => type L [typeparam T ] = T & Object { abstract method name => String }
-local155 => abstract method id => Int
-local156 => val local lx: L[Object { abstract method id => Int }]
-local157 => typeparam T 
-local158 => type A  = T
-local159 => type LBox [typeparam T ] = Object { type A  = T }
-local160 => abstract method m => Int
-local161 => val local lbm: LBox[Object { abstract method m => Int }]
-local162 => val local lam: lbm.A
-local163 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
-local164 => val method range Int
-local165 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
-local167 => param x: Int
-local168 => abstract method +: (param x: Int): Int
-local169 => val method conn Object { abstract method close (): Unit }
-local170 => abstract method close (): Unit
-local171 => method stop (): Unit
-local172 => class Svc extends Object { self: Svc => +3 decls }
-local174 => typeparam R  <: Object { abstract method close (): Unit }
-local175 => abstract method close (): Unit
-local176 => private[this] val method r R
-local177 => method drain (): Unit
-local178 => class Pool [typeparam R  <: Object { abstract method close (): Unit }] extends Object { self: Pool[R] => +4 decls }
-local180 => abstract method w => Int
-local181 => param x$1: Int
-local182 => abstract method w_= (param x$1: Int): Unit
-local183 => abstract val method w Int
-local184 => param i: Int
-local185 => abstract method m (param i: Int): Int
-local186 => abstract method w => Int
-local187 => param x$1: Int
-local188 => abstract method w_= (param x$1: Int): Unit
-local189 => param x: Int
-local190 => abstract method apply (param x: Int): Int
-local191 => param i: Int
-local192 => param v: Int
-local193 => abstract method update (param i: Int, param v: Int): Unit
-local194 => param g: Function1[Int, Int]
-local195 => abstract method map (param g: Function1[Int, Int]): Int
-local196 => param x: Int
-local197 => param x: Int
-local198 => abstract method apply (param x: Int): Int
-local199 => abstract method a b => Int
+local109 => abstract field get: => Object { abstract method close (): Unit }
+local110 => abstract val method id Int
+local111 => abstract method x => Int
+local112 => abstract method x => Int
+local113 => abstract method inner => Object { abstract method x => Int }
+local114 => abstract val method city String
+local115 => abstract method close (): Unit
+local116 => abstract method m => Int
+local117 => type A  <: Object { abstract method m => Int }
+local118 => param x: Int
+local119 => abstract method add (param x: Int): local120.this.type
+local121 => abstract method build (): String
+local122 => abstract method a => Int
+local123 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
+local124 => val method range Int
+local125 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
+local127 => abstract method m => Int
+local128 => abstract method id => Int
+local129 => abstract method id => Int
+local130 => abstract type U  = Int
+local131 => abstract type T 
+local132 => abstract method w_= (param x$1: Int): Unit
+local133 => abstract field w: => Int
+local134 => abstract field v: Int
+local135 => abstract field wheels: Int
+local136 => abstract type A  = Int
+local137 => abstract method + (param n: Int): Num
+local138 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
+local139 => method m => Int
+local140 => var method x Int
+local141 => param x$1: Int
+local142 => var method x_= (param x$1: Int): Unit
+local143 => lazy val method l Int
+local144 => final class $anon extends Object with Vehicle { self: $anon => +6 decls }
+local146 => abstract field l: Int
+local147 => abstract method x_= (param x$1: Int): Unit
+local148 => abstract field x: Int
+local149 => abstract field m: => Int
+local150 => abstract method put (param a: A): Unit
+local151 => abstract method id => Int
+local152 => abstract method id => Int
+local153 => abstract method m => Int
+local154 => typeparam T 
+local155 => abstract method name => String
+local156 => type L [typeparam T ] = T & Object { abstract method name => String }
+local157 => abstract method id => Int
+local158 => val local lx: L[Object { abstract method id => Int }]
+local159 => typeparam T 
+local160 => type A  = T
+local161 => type LBox [typeparam T ] = Object { type A  = T }
+local162 => abstract method m => Int
+local163 => val local lbm: LBox[Object { abstract method m => Int }]
+local164 => val local lam: lbm.A
+local165 => val method wheels Int <: example/SelectableCalls.Vehicle#wheels.
+local166 => val method range Int
+local167 => final class $anon extends Object with Vehicle { self: $anon => +3 decls }
+local169 => param x: Int
+local170 => abstract method +: (param x: Int): Int
+local171 => val method conn Object { abstract method close (): Unit }
+local172 => abstract method close (): Unit
+local173 => method stop (): Unit
+local174 => class Svc extends Object { self: Svc => +3 decls }
+local176 => typeparam R  <: Object { abstract method close (): Unit }
+local177 => abstract method close (): Unit
+local178 => private[this] val method r R
+local179 => method drain (): Unit
+local180 => class Pool [typeparam R  <: Object { abstract method close (): Unit }] extends Object { self: Pool[R] => +4 decls }
+local182 => abstract method w => Int
+local183 => param x$1: Int
+local184 => abstract method w_= (param x$1: Int): Unit
+local185 => abstract val method w Int
+local186 => param i: Int
+local187 => abstract method m (param i: Int): Int
+local188 => abstract method w => Int
+local189 => param x$1: Int
+local190 => abstract method w_= (param x$1: Int): Unit
+local191 => param x: Int
+local192 => abstract method apply (param x: Int): Int
+local193 => param i: Int
+local194 => param v: Int
+local195 => abstract method update (param i: Int, param v: Int): Unit
+local196 => param g: Function1[Int, Int]
+local197 => abstract method map (param g: Function1[Int, Int]): Int
+local198 => param x: Int
+local199 => param x: Int
+local200 => abstract method apply (param x: Int): Int
+local201 => abstract method a b => Int
 
 Occurrences:
 [0:8..0:15): example <- example/
@@ -7223,9 +7225,9 @@ Occurrences:
 [90:6..90:12): pairOf <- example/StructuralCalls.pairOf().
 [90:13..90:14): i <- example/StructuralCalls.pairOf().(i)
 [90:16..90:19): Int -> scala/Int#
-[90:29..90:30): a <- local44
+[90:29..90:30): a <- local46
 [90:32..90:35): Int -> scala/Int#
-[90:45..90:46): a <- local45
+[90:45..90:46): a <- local47
 [90:48..90:54): String -> scala/Predef.String#
 [90:60..90:63): ??? -> scala/Predef.`???`().
 [91:7..91:12): Pair2 <- example/StructuralCalls.Pair2#
@@ -7237,9 +7239,9 @@ Occurrences:
 [92:14..92:15): T <- example/StructuralCalls.pairOfT().[T]
 [92:17..92:18): t <- example/StructuralCalls.pairOfT().(t)
 [92:20..92:21): T -> example/StructuralCalls.pairOfT().[T]
-[92:31..92:32): a <- local46
+[92:31..92:32): a <- local48
 [92:34..92:35): T -> example/StructuralCalls.pairOfT().[T]
-[92:45..92:46): a <- local47
+[92:45..92:46): a <- local49
 [92:48..92:52): List -> scala/package.List#
 [92:53..92:54): T -> example/StructuralCalls.pairOfT().[T]
 [92:61..92:64): ??? -> scala/Predef.`???`().
@@ -7248,30 +7250,30 @@ Occurrences:
 [93:21..93:22): T <- example/StructuralCalls.PairBox#[T]
 [93:24..93:25): c <- example/StructuralCalls.PairBox#c.
 [93:24..93:25): c <- example/StructuralCalls.PairBox#`<init>`().(c)
-[93:34..93:35): a <- local48
+[93:34..93:35): a <- local50
 [93:37..93:38): T -> example/StructuralCalls.PairBox#[T]
-[93:48..93:49): a <- local49
+[93:48..93:49): a <- local51
 [93:51..93:55): List -> scala/package.List#
 [93:56..93:57): T -> example/StructuralCalls.PairBox#[T]
 [94:6..94:13): pairOfX <- example/StructuralCalls.pairOfX().
 [94:14..94:15): x <- example/StructuralCalls.pairOfX().(x)
 [94:17..94:23): AnyRef -> scala/AnyRef#
-[94:33..94:34): a <- local54
+[94:33..94:34): a <- local56
 [94:36..94:37): x -> example/StructuralCalls.pairOfX().(x)
-[94:52..94:53): a <- local55
+[94:52..94:53): a <- local57
 [94:55..94:58): Int -> scala/Int#
 [94:64..94:67): ??? -> scala/Predef.`???`().
 [95:6..95:14): pairOfId <- example/StructuralCalls.pairOfId().
 [95:15..95:16): T <- example/StructuralCalls.pairOfId().[T]
 [95:18..95:19): t <- example/StructuralCalls.pairOfId().(t)
 [95:21..95:22): T -> example/StructuralCalls.pairOfId().[T]
-[95:32..95:34): id <- local56
+[95:32..95:34): id <- local58
 [95:36..95:39): Int -> scala/Int#
-[95:45..95:46): a <- local57
+[95:45..95:46): a <- local59
 [95:48..95:49): T -> example/StructuralCalls.pairOfId().[T]
-[95:59..95:61): id <- local58
+[95:59..95:61): id <- local60
 [95:63..95:66): Int -> scala/Int#
-[95:72..95:73): a <- local59
+[95:72..95:73): a <- local61
 [95:75..95:79): List -> scala/package.List#
 [95:80..95:81): T -> example/StructuralCalls.pairOfId().[T]
 [95:88..95:91): ??? -> scala/Predef.`???`().
@@ -7292,24 +7294,24 @@ Occurrences:
 [98:6..98:14): pairOfXA <- example/StructuralCalls.pairOfXA().
 [98:15..98:16): h <- example/StructuralCalls.pairOfXA().(h)
 [98:18..98:25): HolderA -> example/StructuralCalls.HolderA#
-[98:35..98:36): a <- local60
+[98:35..98:36): a <- local62
 [98:38..98:39): h -> example/StructuralCalls.pairOfXA().(h)
 [98:40..98:41): A -> example/StructuralCalls.HolderA#A#
-[98:51..98:52): a <- local61
+[98:51..98:52): a <- local63
 [98:54..98:57): Int -> scala/Int#
 [98:63..98:66): ??? -> scala/Predef.`???`().
 [99:6..99:9): i3t <- example/StructuralCalls.i3t.
 [99:11..99:26): SelectableCalls -> example/SelectableCalls.
 [99:27..99:34): Vehicle -> example/SelectableCalls.Vehicle#
-[99:41..99:46): range <- local62
+[99:41..99:46): range <- local64
 [99:48..99:51): Int -> scala/Int#
-[99:56..99:56): <- local65
+[99:56..99:56): <- local67
 [99:60..99:75): SelectableCalls -> example/SelectableCalls.
 [99:76..99:83): Vehicle -> example/SelectableCalls.Vehicle#
-[100:8..100:14): wheels <- local63
-[101:8..101:13): range <- local64
+[100:8..100:14): wheels <- local65
+[101:8..101:13): range <- local66
 [102:2..102:5): i3t -> example/StructuralCalls.i3t.
-[102:6..102:11): range -> local62
+[102:6..102:11): range -> local64
 [104:7..104:22): SelectableCalls <- example/SelectableCalls.
 [105:8..105:11): Rec <- example/SelectableCalls.Rec#
 [105:11..105:11): <- example/SelectableCalls.Rec#`<init>`().
@@ -7358,18 +7360,18 @@ Occurrences:
 [114:8..114:14): wheels <- example/SelectableCalls.Vehicle#wheels.
 [114:16..114:19): Int -> scala/Int#
 [115:6..115:8): i3 <- example/SelectableCalls.i3.
-[115:11..115:11): <- local71
+[115:11..115:11): <- local73
 [115:15..115:22): Vehicle -> example/SelectableCalls.Vehicle#
-[116:8..116:14): wheels <- local67
-[117:8..117:13): range <- local68
-[118:8..118:14): charge <- local70
-[118:15..118:17): kw <- local69
+[116:8..116:14): wheels <- local69
+[117:8..117:13): range <- local70
+[118:8..118:14): charge <- local72
+[118:15..118:17): kw <- local71
 [118:19..118:22): Int -> scala/Int#
-[118:26..118:28): kw -> local69
+[118:26..118:28): kw -> local71
 [119:2..119:4): i3 -> example/SelectableCalls.i3.
-[119:5..119:10): range -> local68
+[119:5..119:10): range -> local70
 [120:2..120:4): i3 -> example/SelectableCalls.i3.
-[120:5..120:11): charge -> local70
+[120:5..120:11): charge -> local72
 [122:7..122:26): ExtensionSelectable <- example/ExtensionSelectable.
 [123:8..123:11): Row <- example/ExtensionSelectable.Row#
 [123:20..123:30): Selectable -> scala/Selectable#
@@ -7440,37 +7442,37 @@ Occurrences:
 [140:45..140:50): items -> example/StructuralTypesReflectiveCalls.items.
 [140:51..140:55): head -> scala/collection/IterableOps#head().
 [141:6..141:11): fetch <- example/OtherFileUses.fetch().
-[142:8..142:9): r <- local73
+[142:8..142:9): r <- local75
 [142:12..142:42): StructuralTypesReflectiveCalls -> example/StructuralTypesReflectiveCalls.
 [142:43..142:48): fetch -> example/StructuralTypesReflectiveCalls.fetch().
-[143:4..143:5): r -> local73
+[143:4..143:5): r -> local75
 [144:6..144:14): fetchAll <- example/OtherFileUses.fetchAll().
-[145:8..145:9): r <- local74
+[145:8..145:9): r <- local76
 [145:12..145:42): StructuralTypesReflectiveCalls -> example/StructuralTypesReflectiveCalls.
 [145:43..145:51): fetchAll -> example/StructuralTypesReflectiveCalls.fetchAll().
-[146:4..146:5): r -> local74
+[146:4..146:5): r -> local76
 [148:7..148:25): InferredSelectable <- example/InferredSelectable.
 [149:6..149:8): mk <- example/InferredSelectable.mk().
 [149:9..149:10): n <- example/InferredSelectable.mk().(n)
 [149:12..149:15): Int -> scala/Int#
-[150:8..150:9): r <- local77
+[150:8..150:9): r <- local79
 [150:12..150:13): n -> example/InferredSelectable.mk().(n)
 [150:14..150:15): * -> scala/Int#`*`(+3).
-[151:4..151:4): <- local80
+[151:4..151:4): <- local82
 [151:8..151:23): SelectableCalls -> example/SelectableCalls.
 [151:24..151:31): Vehicle -> example/SelectableCalls.Vehicle#
-[152:10..152:16): wheels <- local78
-[153:10..153:15): range <- local79
-[153:18..153:19): r -> local77
+[152:10..152:16): wheels <- local80
+[153:10..153:15): range <- local81
+[153:18..153:19): r -> local79
 [154:2..154:4): mk -> example/InferredSelectable.mk().
-[154:8..154:13): range -> local79
+[154:8..154:13): range -> local81
 [156:7..156:19): MemberParams <- example/MemberParams.
 [157:8..157:16): Service2 <- example/MemberParams.Service2#
 [157:16..157:16): <- example/MemberParams.Service2#`<init>`().
 [157:21..157:25): conn <- example/MemberParams.Service2#conn.
 [157:21..157:25): conn <- example/MemberParams.Service2#`<init>`().(conn)
-[157:33..157:37): send <- local82
-[157:38..157:41): msg <- local83
+[157:33..157:37): send <- local84
+[157:38..157:41): msg <- local85
 [157:43..157:49): String -> scala/Predef.String#
 [157:52..157:56): Unit -> scala/Unit#
 [159:7..159:23): OtherFileResults <- example/OtherFileResults.
@@ -7491,7 +7493,7 @@ Occurrences:
 [165:50..165:60): closeables -> example/StructuralTypesReflectiveCalls.closeables.
 [165:61..165:65): head -> scala/collection/IterableOps#head().
 [166:6..166:15): closeable <- example/OtherFileResults.closeable.
-[166:23..166:28): close <- local89
+[166:23..166:28): close <- local91
 [166:32..166:36): Unit -> scala/Unit#
 [166:41..166:44): ??? -> scala/Predef.`???`().
 [167:6..167:7): w <- example/OtherFileResults.w.
@@ -7518,7 +7520,7 @@ Occurrences:
 [178:16..178:16): <- example/DerivedSignatures.Svc#`<init>`().
 [178:17..178:21): conn <- example/DerivedSignatures.Svc#conn.
 [178:17..178:21): conn <- example/DerivedSignatures.Svc#`<init>`().(conn)
-[178:29..178:34): close <- local92
+[178:29..178:34): close <- local94
 [178:38..178:42): Unit -> scala/Unit#
 [179:9..179:39): StructuralTypesReflectiveCalls -> example/StructuralTypesReflectiveCalls.
 [179:40..179:47): connect -> example/StructuralTypesReflectiveCalls.connect().
@@ -7528,7 +7530,7 @@ Occurrences:
 [180:15..180:16): T <- example/DerivedSignatures.P#[T]
 [180:18..180:19): c <- example/DerivedSignatures.P#c.
 [180:18..180:19): c <- example/DerivedSignatures.P#`<init>`().(c)
-[180:27..180:30): get <- local94
+[180:27..180:30): get <- local96
 [180:32..180:33): T -> example/DerivedSignatures.P#[T]
 [181:6..181:7): p <- example/DerivedSignatures.p.
 [181:9..181:10): P -> example/DerivedSignatures.P#
@@ -7539,16 +7541,16 @@ Occurrences:
 [184:7..184:19): GenericCalls <- example/GenericCalls.
 [185:6..185:13): upgrade <- example/GenericCalls.upgrade().
 [185:14..185:15): x <- example/GenericCalls.upgrade().(x)
-[185:23..185:28): close <- local97
+[185:23..185:28): close <- local99
 [185:32..185:36): Unit -> scala/Unit#
-[185:47..185:52): close <- local98
+[185:47..185:52): close <- local100
 [185:56..185:60): Unit -> scala/Unit#
-[185:66..185:71): flush <- local99
+[185:66..185:71): flush <- local101
 [185:75..185:79): Unit -> scala/Unit#
 [185:84..185:87): ??? -> scala/Predef.`???`().
 [186:6..186:8): xs <- example/GenericCalls.xs.
 [186:10..186:14): List -> scala/package.List#
-[186:21..186:26): close <- local100
+[186:21..186:26): close <- local102
 [186:30..186:34): Unit -> scala/Unit#
 [186:40..186:43): ??? -> scala/Predef.`???`().
 [187:2..187:4): xs -> example/GenericCalls.xs.
@@ -7563,11 +7565,11 @@ Occurrences:
 [189:11..189:12): T <- example/GenericCalls.wrap().[T]
 [189:14..189:15): v <- example/GenericCalls.wrap().(v)
 [189:17..189:18): T -> example/GenericCalls.wrap().[T]
-[189:27..189:30): get <- local103
+[189:27..189:30): get <- local105
 [189:32..189:33): T -> example/GenericCalls.wrap().[T]
 [189:38..189:41): ??? -> scala/Predef.`???`().
 [190:6..190:7): c <- example/GenericCalls.c.
-[190:15..190:20): close <- local104
+[190:15..190:20): close <- local106
 [190:24..190:28): Unit -> scala/Unit#
 [190:33..190:36): ??? -> scala/Predef.`???`().
 [191:6..191:8): ws <- example/GenericCalls.ws.
@@ -7583,7 +7585,7 @@ Occurrences:
 [196:8..196:18): Conversion -> scala/Conversion#
 [196:19..196:22): Row -> example/ConversionReceiver.Row#
 [196:24..196:30): Record -> example/Record#
-[196:37..196:39): id <- local108
+[196:37..196:39): id <- local110
 [196:41..196:44): Int -> scala/Int#
 [196:50..196:53): ??? -> scala/Predef.`???`().
 [197:6..197:9): row <- example/ConversionReceiver.row.
@@ -7593,21 +7595,21 @@ Occurrences:
 [198:6..198:8): id -> example/Record#selectDynamic().
 [200:7..200:20): NestedMembers <- example/NestedMembers.
 [201:6..201:7): a <- example/NestedMembers.a.
-[201:15..201:16): x <- local109
+[201:15..201:16): x <- local111
 [201:18..201:21): Int -> scala/Int#
 [201:26..201:29): ??? -> scala/Predef.`???`().
 [202:6..202:7): b <- example/NestedMembers.b.
-[202:15..202:20): inner <- local111
-[202:28..202:29): x <- local110
+[202:15..202:20): inner <- local113
+[202:28..202:29): x <- local112
 [202:31..202:34): Int -> scala/Int#
 [202:41..202:44): ??? -> scala/Predef.`???`().
 [203:2..203:3): b -> example/NestedMembers.b.
-[203:4..203:9): inner -> local111
+[203:4..203:9): inner -> local113
 [204:7..204:15): Customer <- example/NestedMembers.Customer#
 [204:18..204:24): Record -> example/Record#
 [204:31..204:38): address <- example/NestedMembers.Customer#address.
 [204:40..204:46): Record -> example/Record#
-[204:53..204:57): city <- local112
+[204:53..204:57): city <- local114
 [204:59..204:65): String -> scala/Predef.String#
 [205:6..205:14): customer <- example/NestedMembers.customer.
 [205:16..205:24): Customer -> example/NestedMembers.Customer#
@@ -7617,7 +7619,7 @@ Occurrences:
 [206:19..206:23): city -> example/Record#selectDynamic().
 [208:7..208:21): SingletonPaths <- example/SingletonPaths.
 [209:6..209:7): a <- example/SingletonPaths.a.
-[209:15..209:20): close <- local113
+[209:15..209:20): close <- local115
 [209:24..209:28): Unit -> scala/Unit#
 [209:33..209:36): ??? -> scala/Predef.`???`().
 [210:6..210:7): b <- example/SingletonPaths.b.
@@ -7625,24 +7627,24 @@ Occurrences:
 [210:18..210:19): a -> example/SingletonPaths.a.
 [211:2..211:3): b -> example/SingletonPaths.b.
 [212:6..212:7): t <- example/SingletonPaths.t.
-[212:16..212:17): A <- local115
-[212:27..212:28): m <- local114
+[212:16..212:17): A <- local117
+[212:27..212:28): m <- local116
 [212:30..212:33): Int -> scala/Int#
 [212:40..212:43): ??? -> scala/Predef.`???`().
 [213:6..213:7): f <- example/SingletonPaths.f().
 [213:8..213:9): x <- example/SingletonPaths.f().(x)
 [213:11..213:12): t -> example/SingletonPaths.t.
-[213:13..213:14): A -> local115
+[213:13..213:14): A -> local117
 [213:18..213:19): x -> example/SingletonPaths.f().(x)
 [214:6..214:13): builder <- example/SingletonPaths.builder.
-[214:21..214:24): add <- local117
-[214:25..214:26): x <- local116
+[214:21..214:24): add <- local119
+[214:25..214:26): x <- local118
 [214:28..214:31): Int -> scala/Int#
-[214:49..214:54): build <- local119
+[214:49..214:54): build <- local121
 [214:58..214:64): String -> scala/Predef.String#
 [214:69..214:72): ??? -> scala/Predef.`???`().
 [215:2..215:9): builder -> example/SingletonPaths.builder.
-[215:10..215:13): add -> local117
+[215:10..215:13): add -> local119
 [217:7..217:19): WrittenTypes <- example/WrittenTypes.
 [218:6..218:7): x <- example/WrittenTypes.x.
 [218:9..218:12): Any -> scala/Any#
@@ -7650,17 +7652,17 @@ Occurrences:
 [219:6..219:7): z <- example/WrittenTypes.z.
 [219:10..219:11): x -> example/WrittenTypes.x.
 [219:12..219:24): asInstanceOf -> scala/Any#asInstanceOf().
-[219:31..219:32): a <- local120
+[219:31..219:32): a <- local122
 [219:34..219:37): Int -> scala/Int#
 [220:2..220:3): z -> example/WrittenTypes.z.
-[221:3..221:3): <- local123
+[221:3..221:3): <- local125
 [221:7..221:22): SelectableCalls -> example/SelectableCalls.
 [221:23..221:30): Vehicle -> example/SelectableCalls.Vehicle#
-[221:37..221:43): wheels <- local121
-[221:53..221:58): range <- local122
+[221:37..221:43): wheels <- local123
+[221:53..221:58): range <- local124
 [221:66..221:71): range -> scala/reflect/Selectable#selectDynamic().
 [222:3..222:6): ??? -> scala/Predef.`???`().
-[222:15..222:16): m <- local125
+[222:15..222:16): m <- local127
 [222:18..222:21): Int -> scala/Int#
 [223:7..223:11): Repo <- example/WrittenTypes.Repo#
 [223:12..223:13): T <- example/WrittenTypes.Repo#[T]
@@ -7669,12 +7671,12 @@ Occurrences:
 [223:43..223:47): find <- example/WrittenTypes.Repo#find().
 [223:51..223:52): T -> example/WrittenTypes.Repo#[T]
 [224:6..224:7): q <- example/WrittenTypes.q.
-[224:15..224:17): id <- local126
+[224:15..224:17): id <- local128
 [224:19..224:22): Int -> scala/Int#
 [224:27..224:30): ??? -> scala/Predef.`???`().
 [225:6..225:10): repo <- example/WrittenTypes.repo.
 [225:12..225:16): Repo -> example/WrittenTypes.Repo#
-[225:23..225:25): id <- local127
+[225:23..225:25): id <- local129
 [225:27..225:30): Int -> scala/Int#
 [225:36..225:39): ??? -> scala/Predef.`???`().
 [226:2..226:6): repo -> example/WrittenTypes.repo.
@@ -7712,13 +7714,13 @@ Occurrences:
 [239:41..239:44): num -> example/StructuralTypesReflectiveCalls.num().
 [241:7..241:23): AnonymousMembers <- example/AnonymousMembers.
 [242:6..242:7): a <- example/AnonymousMembers.a.
-[242:10..242:10): <- local142
+[242:10..242:10): <- local144
 [242:14..242:29): SelectableCalls -> example/SelectableCalls.
 [242:30..242:37): Vehicle -> example/SelectableCalls.Vehicle#
-[243:8..243:14): wheels <- local136
-[244:8..244:9): m <- local137
-[245:8..245:9): x <- local138
-[246:13..246:14): l <- local141
+[243:8..243:14): wheels <- local138
+[244:8..244:9): m <- local139
+[245:8..245:9): x <- local140
+[246:13..246:14): l <- local143
 [248:7..248:20): SelfOverrides <- example/SelfOverrides.
 [249:6..249:7): b <- example/SelfOverrides.b.
 [249:10..249:40): StructuralTypesReflectiveCalls -> example/StructuralTypesReflectiveCalls.
@@ -7735,25 +7737,25 @@ Occurrences:
 [253:15..253:16): T -> example/AppliedAliases.Id#[T]
 [254:6..254:7): x <- example/AppliedAliases.x.
 [254:9..254:14): Named -> example/AppliedAliases.Named#
-[254:21..254:23): id <- local149
+[254:21..254:23): id <- local151
 [254:25..254:28): Int -> scala/Int#
 [254:34..254:37): ??? -> scala/Predef.`???`().
 [255:2..255:3): x -> example/AppliedAliases.x.
-[255:4..255:6): id -> local149
+[255:4..255:6): id -> local151
 [256:6..256:7): z <- example/AppliedAliases.z.
 [256:9..256:11): Id -> example/AppliedAliases.Id#
-[256:18..256:20): id <- local150
+[256:18..256:20): id <- local152
 [256:22..256:25): Int -> scala/Int#
 [256:31..256:34): ??? -> scala/Predef.`???`().
 [257:2..257:3): z -> example/AppliedAliases.z.
-[257:4..257:6): id -> local150
+[257:4..257:6): id -> local152
 [258:7..258:10): Box <- example/AppliedAliases.Box#
 [258:11..258:12): T <- example/AppliedAliases.Box#[T]
 [258:23..258:24): A <- example/AppliedAliases.Box#A#
 [258:27..258:28): T -> example/AppliedAliases.Box#[T]
 [259:6..259:8): bm <- example/AppliedAliases.bm.
 [259:10..259:13): Box -> example/AppliedAliases.Box#
-[259:20..259:21): m <- local151
+[259:20..259:21): m <- local153
 [259:23..259:26): Int -> scala/Int#
 [259:32..259:35): ??? -> scala/Predef.`???`().
 [260:6..260:8): am <- example/AppliedAliases.am.
@@ -7762,34 +7764,34 @@ Occurrences:
 [260:17..260:20): ??? -> scala/Predef.`???`().
 [261:2..261:4): am -> example/AppliedAliases.am.
 [262:6..262:11): local <- example/AppliedAliases.local().
-[263:9..263:10): L <- local154
-[263:11..263:12): T <- local152
-[263:16..263:17): T -> local152
+[263:9..263:10): L <- local156
+[263:11..263:12): T <- local154
+[263:16..263:17): T -> local154
 [263:18..263:19): & -> scala/`&`#
-[263:26..263:30): name <- local153
+[263:26..263:30): name <- local155
 [263:32..263:38): String -> scala/Predef.String#
-[264:8..264:10): lx <- local156
-[264:12..264:13): L -> local154
-[264:20..264:22): id <- local155
+[264:8..264:10): lx <- local158
+[264:12..264:13): L -> local156
+[264:20..264:22): id <- local157
 [264:24..264:27): Int -> scala/Int#
 [264:33..264:36): ??? -> scala/Predef.`???`().
-[265:4..265:6): lx -> local156
-[265:7..265:9): id -> local155
+[265:4..265:6): lx -> local158
+[265:7..265:9): id -> local157
 [266:6..266:14): localBox <- example/AppliedAliases.localBox().
-[267:9..267:13): LBox <- local159
-[267:14..267:15): T <- local157
-[267:26..267:27): A <- local158
-[267:30..267:31): T -> local157
-[268:8..268:11): lbm <- local161
-[268:13..268:17): LBox -> local159
-[268:24..268:25): m <- local160
+[267:9..267:13): LBox <- local161
+[267:14..267:15): T <- local159
+[267:26..267:27): A <- local160
+[267:30..267:31): T -> local159
+[268:8..268:11): lbm <- local163
+[268:13..268:17): LBox -> local161
+[268:24..268:25): m <- local162
 [268:27..268:30): Int -> scala/Int#
 [268:36..268:39): ??? -> scala/Predef.`???`().
-[269:8..269:11): lam <- local162
-[269:13..269:16): lbm -> local161
-[269:17..269:18): A -> local158
+[269:8..269:11): lam <- local164
+[269:13..269:16): lbm -> local163
+[269:17..269:18): A -> local160
 [269:21..269:24): ??? -> scala/Predef.`???`().
-[270:4..270:7): lam -> local162
+[270:4..270:7): lam -> local164
 [272:7..272:20): OpaqueAliases <- example/OpaqueAliases.
 [273:14..273:15): O <- example/OpaqueAliases.O#
 [273:24..273:25): m <- example/OpaqueAliases.O#m().
@@ -7804,14 +7806,14 @@ Occurrences:
 [278:8..278:13): apply <- example/InsertedApplies.Mk.apply().
 [278:14..278:15): n <- example/InsertedApplies.Mk.apply().(n)
 [278:17..278:20): Int -> scala/Int#
-[278:24..278:24): <- local165
+[278:24..278:24): <- local167
 [278:28..278:43): SelectableCalls -> example/SelectableCalls.
 [278:44..278:51): Vehicle -> example/SelectableCalls.Vehicle#
-[279:10..279:16): wheels <- local163
-[280:10..280:15): range <- local164
+[279:10..279:16): wheels <- local165
+[280:10..280:15): range <- local166
 [280:18..280:19): n -> example/InsertedApplies.Mk.apply().(n)
 [281:2..281:4): Mk -> example/InsertedApplies.Mk.
-[281:8..281:13): range -> local164
+[281:8..281:13): range -> local166
 [282:6..282:12): people <- example/InsertedApplies.people.
 [282:14..282:18): List -> scala/package.List#
 [282:19..282:25): Person -> example/RecOrRefined$package.Person#
@@ -7828,25 +7830,25 @@ Occurrences:
 [286:44..286:45): - -> example/OperatorCalls.neg().[T]`unary_-`().
 [286:45..286:46): t -> example/OperatorCalls.neg().(t)
 [287:6..287:7): r <- example/OperatorCalls.r.
-[287:15..287:17): +: <- local168
-[287:18..287:19): x <- local167
+[287:15..287:17): +: <- local170
+[287:18..287:19): x <- local169
 [287:21..287:24): Int -> scala/Int#
 [287:27..287:30): Int -> scala/Int#
 [287:35..287:38): ??? -> scala/Predef.`???`().
-[288:4..288:6): +: -> local168
+[288:4..288:6): +: -> local170
 [288:7..288:8): r -> example/OperatorCalls.r.
 [290:7..290:19): LocalClasses <- example/LocalClasses.
 [291:6..291:9): run <- example/LocalClasses.run().
-[292:10..292:13): Svc <- local172
-[292:18..292:22): conn <- local169
-[293:10..293:14): stop <- local171
-[293:19..293:23): conn -> local169
-[294:10..294:14): Pool <- local178
-[294:15..294:16): R <- local174
-[294:43..294:44): r <- local176
-[294:46..294:47): R -> local174
-[295:10..295:15): drain <- local177
-[295:20..295:21): r -> local176
+[292:10..292:13): Svc <- local174
+[292:18..292:22): conn <- local171
+[293:10..293:14): stop <- local173
+[293:19..293:23): conn -> local171
+[294:10..294:14): Pool <- local180
+[294:15..294:16): R <- local176
+[294:43..294:44): r <- local178
+[294:46..294:47): R -> local176
+[295:10..295:15): drain <- local179
+[295:20..295:21): r -> local178
 [298:7..298:30): PolyExtensionSelectable <- example/PolyExtensionSelectable.
 [299:8..299:11): Row <- example/PolyExtensionSelectable.Row#
 [299:20..299:30): Selectable -> scala/Selectable#
@@ -7870,20 +7872,20 @@ Occurrences:
 [302:19..302:21): id -> example/PolyExtensionSelectable.R#id.
 [304:7..304:21): VarAssignments <- example/VarAssignments.
 [305:6..305:7): k <- example/VarAssignments.k.
-[305:15..305:16): w <- local180
+[305:15..305:16): w <- local182
 [305:18..305:21): Int -> scala/Int#
 [305:26..305:29): ??? -> scala/Predef.`???`().
 [306:2..306:3): k -> example/VarAssignments.k.
-[306:4..306:5): w -> local182
+[306:4..306:5): w -> local184
 [307:6..307:7): j <- example/VarAssignments.j.
 [307:10..307:11): k -> example/VarAssignments.k.
 [308:2..308:3): j -> example/VarAssignments.j.
 [310:7..310:20): ExplicitCalls <- example/ExplicitCalls.
 [311:6..311:7): x <- example/ExplicitCalls.x.
-[311:15..311:16): w <- local183
+[311:15..311:16): w <- local185
 [311:18..311:21): Int -> scala/Int#
-[311:27..311:28): m <- local185
-[311:29..311:30): i <- local184
+[311:27..311:28): m <- local187
+[311:29..311:30): i <- local186
 [311:32..311:35): Int -> scala/Int#
 [311:38..311:41): Int -> scala/Int#
 [311:46..311:49): ??? -> scala/Predef.`???`().
@@ -7896,54 +7898,54 @@ Occurrences:
 [314:6..314:7): r <- example/ExplicitCalls.r.
 [314:9..314:24): SelectableCalls -> example/SelectableCalls.
 [314:25..314:28): Rec -> example/SelectableCalls.Rec#
-[314:35..314:36): w <- local186
+[314:35..314:36): w <- local188
 [314:38..314:41): Int -> scala/Int#
 [314:46..314:49): ??? -> scala/Predef.`???`().
 [315:2..315:3): r -> example/ExplicitCalls.r.
-[315:4..315:5): w -> local188
+[315:4..315:5): w -> local190
 [317:7..317:20): InsertedNames <- example/InsertedNames.
 [318:6..318:7): f <- example/InsertedNames.f.
-[318:15..318:20): apply <- local190
-[318:21..318:22): x <- local189
+[318:15..318:20): apply <- local192
+[318:21..318:22): x <- local191
 [318:24..318:27): Int -> scala/Int#
 [318:30..318:33): Int -> scala/Int#
 [318:38..318:41): ??? -> scala/Predef.`???`().
 [319:2..319:3): f -> example/InsertedNames.f.
 [320:6..320:7): u <- example/InsertedNames.u.
-[320:15..320:21): update <- local193
-[320:22..320:23): i <- local191
+[320:15..320:21): update <- local195
+[320:22..320:23): i <- local193
 [320:25..320:28): Int -> scala/Int#
-[320:30..320:31): v <- local192
+[320:30..320:31): v <- local194
 [320:33..320:36): Int -> scala/Int#
 [320:39..320:43): Unit -> scala/Unit#
 [320:48..320:51): ??? -> scala/Predef.`???`().
 [321:2..321:3): u -> example/InsertedNames.u.
 [322:6..322:7): m <- example/InsertedNames.m.
-[322:15..322:18): map <- local195
-[322:19..322:20): g <- local194
+[322:15..322:18): map <- local197
+[322:19..322:20): g <- local196
 [322:22..322:25): Int -> scala/Int#
 [322:29..322:32): Int -> scala/Int#
 [322:35..322:38): Int -> scala/Int#
 [322:43..322:46): ??? -> scala/Predef.`???`().
-[323:6..323:7): x <- local196
+[323:6..323:7): x <- local198
 [323:11..323:12): m -> example/InsertedNames.m.
-[323:19..323:20): x -> local196
+[323:19..323:20): x -> local198
 [324:6..324:9): rec <- example/InsertedNames.rec.
 [324:11..324:26): SelectableCalls -> example/SelectableCalls.
 [324:27..324:30): Rec -> example/SelectableCalls.Rec#
-[324:37..324:42): apply <- local198
-[324:43..324:44): x <- local197
+[324:37..324:42): apply <- local200
+[324:43..324:44): x <- local199
 [324:46..324:49): Int -> scala/Int#
 [324:52..324:55): Int -> scala/Int#
 [324:60..324:63): ??? -> scala/Predef.`???`().
 [325:2..325:5): rec -> example/InsertedNames.rec.
 [327:7..327:22): BackquotedCalls <- example/BackquotedCalls.
 [328:6..328:7): b <- example/BackquotedCalls.b.
-[328:15..328:20): `a b` <- local199
+[328:15..328:20): `a b` <- local201
 [328:22..328:25): Int -> scala/Int#
 [328:30..328:33): ??? -> scala/Predef.`???`().
 [329:2..329:3): b -> example/BackquotedCalls.b.
-[329:4..329:9): `a b` -> local199
+[329:4..329:9): `a b` -> local201
 
 Diagnostics:
 [17:20..17:23): [warning] Alphanumeric method foo is not declared infix; it should not be used as infix operator.
