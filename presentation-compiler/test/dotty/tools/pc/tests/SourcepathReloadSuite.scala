@@ -1,6 +1,7 @@
 package dotty.tools.pc.tests
 
 import java.io.File
+import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -16,7 +17,8 @@ import org.junit.Test
 
 class SourcepathReloadSuite extends BasePCSuite:
   private val dir: Path = Files.createDirectories(tmp.resolve("reloaded"))
-  private def write(name: String, text: String): Path = Files.writeString(dir.resolve(name), text)
+  private def write(name: String, text: String): Path =
+    Files.write(dir.resolve(name), text.getBytes(StandardCharsets.UTF_8))
 
   private val sources: Seq[Path] = Seq(
     write(
