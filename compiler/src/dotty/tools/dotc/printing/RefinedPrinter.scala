@@ -188,7 +188,7 @@ class RefinedPrinter(_ctx: Context) extends PlainPrinter(_ctx) {
       else if isElidableUniversal(refs) then (false, Str(""))
       else refs match
         case cs: CaptureSet if cs.isConst && cs.elems.isEmpty => (true, Str(""))
-        case _ => (true, toTextGeneralCaptureSet(refs))
+        case _ => (isPure, toTextGeneralCaptureSet(refs))
     arrow(isContextual, printPure) ~ refsText
 
   private def toTextFunction(args: List[Type], res: Type, fn: MethodType | AppliedType,
@@ -207,17 +207,6 @@ class RefinedPrinter(_ctx: Context) extends PlainPrinter(_ctx) {
       ~ fn.match
           case fn: MethodType => CCState.inNewExistentialScope(fn)(argText(res))
           case _ => argText(res)
-
-  private def isFunctionOrPolyParent(parent: Type): Boolean =
-    val p = parent.dealiasKeepOpaques
-    defn.isFunctionClass(p.typeSymbol) || p.derivesFrom(defn.PolyFunctionClass)
-
-  private def isPrintableFunctionType(tp: RefinedType): Boolean =
-    defn.isFunctionType(tp) && isFunctionOrPolyParent(tp.parent) && !printDebug
-      && tp.refinedInfo.match
-            case rinfo: MethodOrPoly => !rinfo.resType.isInstanceOf[MethodOrPoly]
-            case _ => false // old two parameter section representation of PolyFunctions
-                            // should be printed as RefiendType now.
 
   protected def toTextMethodAsFunction(info: Type, isPure: Boolean, refs: GeneralCaptureSet | Null): Text =
     def recur(tp: Type, enclInfo: MethodType | Null): Text = tp match
@@ -239,11 +228,10 @@ class RefinedPrinter(_ctx: Context) extends PlainPrinter(_ctx) {
             ~ " "
             ~ recur(tp.resultType, tp)
       case tp: PolyType =>
-        val arrow = if Feature.ccEnabled then "->" else "=>"
         changePrec(GlobalPrec) {
           "["
           ~ paramsText(tp)
-          ~ s"] $arrow "
+          ~ "] => "
           ~ recur(tp.resultType, enclInfo)
         }
       case _ =>
@@ -335,7 +323,7 @@ class RefinedPrinter(_ctx: Context) extends PlainPrinter(_ctx) {
       if !printDebug && appliedText(tp.asInstanceOf[HKLambda].resType).isEmpty =>
         // don't eta contract if the application would be printed specially
         toText(tycon)
-      case tp: RefinedType if defn.isFunctionType(tp) && isFunctionOrPolyParent(tp.parent) && !printDebug =>
+      case tp: RefinedType if defn.isFunctionType(tp) && !printDebug =>
         toTextMethodAsFunction(tp.refinedInfo,
           isPure = Feature.pureFunsEnabled && !tp.typeSymbol.name.isImpureFunction,
           refs = tp.parent match
@@ -643,8 +631,7 @@ class RefinedPrinter(_ctx: Context) extends PlainPrinter(_ctx) {
       case SingletonTypeTree(ref) =>
         toTextLocal(ref) ~ "." ~ keywordStr("type")
       case RefinedTypeTree(tpt, refines) =>
-        if (defn.isFunctionSymbol(tpt.symbol) || tpt.symbol == defn.PolyFunctionClass)
-           && tree.hasType && !printDebug
+        if defn.isFunctionSymbol(tpt.symbol) && tree.hasType && !printDebug
         then changePrec(GlobalPrec) { toText(tree.typeOpt) }
         else toTextLocal(tpt) ~ blockText(refines)
       case AppliedTypeTree(tpt, args) =>
@@ -883,10 +870,10 @@ class RefinedPrinter(_ctx: Context) extends PlainPrinter(_ctx) {
   }
 
   override protected def toTextCapturing(tp: Type, refs: GeneralCaptureSet, boxText: Text): Text = tp match
-    case tp: AppliedType if defn.isFunctionSymbol(tp.typeSymbol) && !tp.typeSymbol.name.isImpureFunction && !printDebug =>
+    case tp: AppliedType if defn.isFunctionSymbol(tp.typeSymbol) && !printDebug =>
       boxText ~ toTextFunction(tp, refs)
-    case tp: RefinedType if isPrintableFunctionType(tp) && tp.refinedInfo.isInstanceOf[MethodType] && !tp.typeSymbol.name.isImpureFunction =>
-      boxText ~ toTextMethodAsFunction(tp.refinedInfo, isPure = true, refs)
+    case tp: RefinedType if defn.isFunctionType(tp) && !printDebug =>
+      boxText ~ toTextMethodAsFunction(tp.refinedInfo, isPure = !tp.typeSymbol.name.isImpureFunction, refs)
     case _ =>
       super.toTextCapturing(tp, refs, boxText)
 

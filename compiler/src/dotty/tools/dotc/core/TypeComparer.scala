@@ -736,9 +736,7 @@ class TypeComparer(@constructorOnly initctx: Context) extends ConstraintHandling
 
             if defn.isFunctionType(tp2) then
               if tp2.derivesFrom(defn.PolyFunctionClass) then
-                val refs1 = tp1.captureSet
-                return (refs1.isAlwaysEmpty || compareCaptures(tp1, refs1, tp2))
-                  && isSubInfo(tp1.member(nme.apply).info, tp2.refinedInfo)
+                return isSubInfo(tp1.member(nme.apply).info, tp2.refinedInfo)
               else
                 tp1w.widenDealias match
                   case tp1: RefinedType =>

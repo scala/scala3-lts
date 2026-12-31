@@ -1,11 +1,5 @@
--- [E007] Type Mismatch Error: tests/neg-custom-args/captures/i26035.scala:11:8 ----------------------------------------
-11 |    Foo([A] => () => f.write("")) // error
-   |        ^^^^^^^^^^^^^^^^^^^^^^^^
-   |Found:    ([A] -> () ->{f} Unit)^{f}
-   |Required: [A] -> () => Unit
-   |
-   |Note that capability `f` cannot flow into capture set {}.
-   |
-   |where:    => refers to a root capability created in anonymous function of type (f²: File^): Foo when checking argument to parameter f of method apply
-   |
-   | longer explanation available when compiling with `-explain`
+-- Error: tests/neg-custom-args/captures/i26035.scala:8:22 -------------------------------------------------------------
+8 |case class Foo(f: [A] => () => Unit) // error
+  |                      ^
+  |Implementation restriction: polymorphic function types cannot wrap impure function types if capture checking is enabled.
+  |Workaround: introduce an empty term-parameter list right after the type binder, e.g. `[A] => () -> B => C`.

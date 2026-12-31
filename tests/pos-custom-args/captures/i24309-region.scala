@@ -13,27 +13,25 @@ object Regions:
     region: Region[R]^ =>
       def alloc(value: Int): Ref^{R} = Ref(value)
 
-      // The inner function type has to be impure, since the argument
-      // closures capture `r1` (the polymorphic function type `[R2^ >: R] => ...`
-      // is a function type of its own, which returns the inner function).
-      // The polymorphic function type itself also has to be impure, since
-      // creating the inner closure captures `r1` as well.
-      def subregion[T](f: ([R2^ >: R] => (Region[R2]) => T)^): T =
+      def subregion[T](f: [R2^ >: R] => (Region[R2]) -> T): T =
         val r = new Region[R] {}
         f(r)
 
-      // Variant with an empty term-parameter list after the type binder.
-      def subregion2[T](f: ([R2^ >: R] => () => (Region[R2]) => T)^): T =
+      // Workaround variant: an empty term-parameter after the type binder
+      // permits an impure inner function type.
+      def subregion2[T](f: [R2^ >: R] => () -> (Region[R2]) => T): T =
         val r = new Region[R] {}
         f()(r)
 
 
   object Region:
-    // The inner function captures the region capability `R` bound by the
-    // polymorphic function type.
-    def apply[T](f: [R^] => Region[R] ->{R, any} T): T =
+    def apply[T](f: [R^] => Region[R] -> T): T =
       val r = new Region[{}] {}
       f(r)
+
+    def apply2[T](f: [R^] => () -> Region[R] => T): T =
+      val r = new Region[{}] {}
+      f()(r)
 
   @main def main() =
     import Region.*
