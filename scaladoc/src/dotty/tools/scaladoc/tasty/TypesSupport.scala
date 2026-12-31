@@ -154,40 +154,27 @@ trait TypesSupport:
         inner(tpe, skipThisTypePrefix) :+ plain("*")
       case AppliedType(repeatedClass, Seq(tpe)) if isRepeated(repeatedClass) =>
         inner(tpe, skipThisTypePrefix) :+ plain("*")
-      case CapturingType(base0, refs0) if ccEnabled =>
-        // Flatten nested capturing types and strip non-retaining annotations on the base
-        @tailrec def unwrap(tp: TypeRepr, accRefs: List[TypeRepr]): (TypeRepr, List[TypeRepr]) = tp match
-          case CapturingType(p, r) => unwrap(p, mergeCaptureRefs(accRefs, r))
-          case AnnotatedType(p, _) => unwrap(p, accRefs)
-          case _ => (tp, accRefs)
-        val initialRefs = inCC.filter(_.nonEmpty).fold(refs0)(mergeCaptureRefs(_, refs0))
-        val (base, refs) = unwrap(base0, initialRefs)
+      case CapturingType(base, refs) if ccEnabled =>
         base match
-          case t: AppliedType if !isInfix(t) && t.isFunctionTypeKeepOpaques =>
-            inner(t.dealiasKeepAnnotsAndOpaques, skipThisTypePrefix)(using indent = indent, skipTypeSuffix = skipTypeSuffix, inCC = Some(refs))
-          case t: Refinement if t.isFunctionTypeKeepOpaques =>
-            inner(t.dealiasKeepAnnotsAndOpaques, skipThisTypePrefix)(using indent = indent, skipTypeSuffix = skipTypeSuffix, inCC = Some(refs))
+          case t @ AppliedType(base, args) if t.isFunctionType =>
+            functionType(base, args, skipThisTypePrefix)(using inCC = Some(refs))
+          case t : Refinement if t.isFunctionType =>
+            inner(base, skipThisTypePrefix)(using indent = indent, skipTypeSuffix = skipTypeSuffix, inCC = Some(refs))
+          case t: Refinement if isPolyOrEreased(t) =>
+            // The capture set applies to the whole function, not to its result type
+            emitCapturing(base, refs, skipThisTypePrefix) match
+              case Nil => inner(base, skipThisTypePrefix)
+              case capturing =>
+                // The parentheses are only needed for the capture set, so they are toggled with it
+                val hint = capturingHint(capturing)
+                ccToggle(plain("(").l, hint = hint) ++ inner(base, skipThisTypePrefix) ++ ccToggle(plain(")") :: capturing, hint = hint)
           case t if t.isCapSet =>
             val set = emitCaptureSet(refs, skipThisTypePrefix, omitCap = false)
             ccToggle(set, tpe(t.typeSymbol)(using None), CaptureHints.capabilitySet(setText(set)))
-          case t if t.isPureClass(elideThis) =>
-            inner(base, skipThisTypePrefix)(using indent = indent, skipTypeSuffix = skipTypeSuffix, inCC = None)
+          case t if t.isPureClass(elideThis) => inner(base, skipThisTypePrefix)
           case t =>
-            val needsParens = t match
-              case _: OrType | _: AndType | _: MatchType => true
-              case at: AppliedType => isInfix(at)
-              case r: Refinement => isPolyOrEreased(r)
-              case _ => false
-            val baseSig = inner(base, skipThisTypePrefix)(using indent = indent, skipTypeSuffix = skipTypeSuffix, inCC = None)
-            emitCapturing(base, refs, skipThisTypePrefix) match
-              case Nil => baseSig
-              case capturing =>
-                val hint = capturingHint(capturing)
-                if needsParens then
-                  // The parentheses are only needed for the capture set, so they are toggled with it
-                  ccToggle(plain("(").l, hint = hint) ++ baseSig ++ ccToggle(plain(")") :: capturing, hint = hint)
-                else
-                  baseSig ++ ccToggle(capturing, hint = hint)
+            val capturing = emitCapturing(base, refs, skipThisTypePrefix)
+            inner(base, skipThisTypePrefix) ++ ccToggle(capturing, hint = capturingHint(capturing))
       case AnnotatedType(tpe, _) =>
         inner(tpe, skipThisTypePrefix)
       case FlexibleType(tpe) =>
@@ -316,7 +303,7 @@ trait TypesSupport:
         if (refinedType.typeSymbol.fullName == "scala.PolyFunction" && refinedElems.size == 1) {
           parsePolyFunction(refinedElems.head.info)
         }
-        else if (r.isDependentFunctionTypeKeepOpaques) {
+        else if (r.isDependentFunctionType) {
           parseDependentFunctionType(r.info)
         }
         else {
@@ -344,8 +331,9 @@ trait TypesSupport:
         ++ plain(" ").l
         ++ inParens(inner(rhs, skipThisTypePrefix), shouldWrapInParens(rhs, t, false))
 
-      case t @ AppliedType(tpe, args) if t.isFunctionTypeKeepOpaques =>
-        if CaptureDefs.isFunctionClass(tpe.typeSymbol) then
+      case t @ AppliedType(tpe, args) if t.isFunctionType =>
+        lazy val dealiased = t.dealiasKeepOpaques
+        if CaptureDefs.isFunctionClass(tpe.typeSymbol) || t == dealiased then
           functionType(tpe, args, skipThisTypePrefix)
         else // i23456: expand the alias, keeping the capture set of an impure function type
           inner(t.dealiasKeepAnnotsAndOpaques, skipThisTypePrefix)
@@ -471,7 +459,7 @@ trait TypesSupport:
       case List(arg, rtpe) =>
         val wrapInParens = stripAnnotated(arg) match
           case _: TermRef | _: TypeRef | _: ConstantType | _: ParamRef => false
-          case at: AppliedType if !isInfix(at) && !at.isFunctionTypeKeepOpaques && !at.isTupleN => false
+          case at: AppliedType if !isInfix(at) && !at.isFunctionType && !at.isTupleN => false
           case _ => true
         inParens(inner(arg, skipThisTypePrefix), wrapInParens) ++ arrow ++ inner(rtpe, skipThisTypePrefix)
       case _ =>
@@ -533,11 +521,6 @@ trait TypesSupport:
   private def shouldWrapInParens(using Quotes)(inner: reflect.TypeRepr, outer: reflect.TypeRepr, isLeft: Boolean) =
     import reflect._
 
-    def isArrowType(tp: TypeRepr): Boolean = stripAnnotated(tp) match
-      case at: AppliedType => !isInfix(at) && at.isFunctionTypeKeepOpaques
-      case r: Refinement   => r.isDependentFunctionTypeKeepOpaques
-      case _               => false
-
     (inner, outer) match
       case (_: AndType, _: TypeRef) => true
       case (_: OrType,  _: TypeRef) => true
@@ -548,18 +531,15 @@ trait TypesSupport:
       case (_: OrType,  _: AndType) => true
       case (_: OrType,  _: OrType)  => false
 
-      case (t, _: AndType) if isArrowType(t) => true
-      case (t, _: OrType)  if isArrowType(t) => true
-      case (at: AppliedType, _: AndType) => isInfix(at)
-      case (at: AppliedType, _: OrType)  => isInfix(at)
+      case (at: AppliedType, _: AndType) => at.isFunctionType || isInfix(at)
+      case (at: AppliedType, _: OrType)  => at.isFunctionType || isInfix(at)
       case (_: AndType, at: AppliedType) => isInfix(at)
       case (_: OrType, at: AppliedType)  => isInfix(at)
-      case (t, at2: AppliedType) if isInfix(at2) && isArrowType(t) => true
       case (at1: AppliedType, at2: AppliedType) =>
         val leftAssoc = !at1.tycon.typeSymbol.name.endsWith(":")
-        isInfix(at2) && isInfix(at1) && (
+        isInfix(at2) && (at1.isFunctionType || isInfix(at1) && (
           at1.tycon.typeSymbol != at2.tycon.typeSymbol || leftAssoc != isLeft
-        )
+        ))
       case _ => false
 
   private def isInfix(using Quotes)(at: reflect.AppliedType) =
@@ -588,15 +568,6 @@ trait TypesSupport:
     // Use the context of the quotes, whose run created the symbols of the inspected TASTy
     try inCompiler(method.isParamDependent || method.isResultDependent)
     catch case NonFatal(_) => true
-
-  private def mergeCaptureRefs(using Quotes)(outer: List[reflect.TypeRepr], inner: List[reflect.TypeRepr]): List[reflect.TypeRepr] =
-    val combined = outer ++ inner
-    combined.find(_.isCaptureRoot) match
-      case Some(root) => List(root)
-      case None =>
-        combined.foldLeft(List.empty[reflect.TypeRepr]) { (acc, ref) =>
-          if acc.exists(_ =:= ref) then acc else acc :+ ref
-        }
 
   private def stripAnnotated(using Quotes)(tr: reflect.TypeRepr): reflect.TypeRepr =
     import reflect.*
